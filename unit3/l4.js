@@ -10,6 +10,12 @@ window.DECK = {
   next: "l5.html",
   slides: [
     { k: "cover", scene: "scenes/bg_pattern" },
+    { k: "goals", pattern: "What's in your lunchbox? — I have got water and biscuits.",
+      chips: ["water", "biscuits", "yoghurt", "juice", "cheese_sandwich"],
+      goals: [
+        { img: "lunchbox_full", text: "I can name lunchbox food: water, biscuits, yoghurt, juice and a sandwich." },
+        { img: "yoghurt", text: "I can ask: Do you like …? Have you got …?" }
+      ] },
     { k: "flash", warm: true, title: "What's this?", prompt: "What's this?",
       cards: [
         { img: "water", say: "water" }, { img: "biscuits", say: "biscuits" },
@@ -110,6 +116,15 @@ window.DECK = {
         "Do you like yoghurt?",
         "You can take my yoghurt.",
         "I don't like nuts."
+      ] },
+    { k: "type", extra: true, title: "Type the word.",
+      items: [
+        { img: "water", word: "water", show: "w___r" },
+        { img: "juice", word: "juice", show: "j___e" },
+        { img: "nuts", word: "nuts", show: "____" },
+        { img: "yoghurt", word: "yoghurt", show: "y_____t" },
+        { img: "biscuits", word: "biscuits", show: "b______s" },
+        { img: "pear", before: "I have got a", after: "in my lunchbox.", answer: "pear" }
       ] },
     { k: "reward", scene: "scenes/bg_reward", line: "I can talk about my lunchbox!", trophy: "rosette" }
   ]

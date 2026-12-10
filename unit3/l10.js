@@ -7,6 +7,12 @@ window.DECK = {
   next: "l11.html",
   slides: [
     { k: "cover", scene: "scenes/scene_cafe_table" },
+    { k: "goals", pattern: "How much is this cola? It is 14 hryvnias.",
+      chips: ["cola", "ice_cream", "water", "bread", "chocolate"],
+      goals: [
+        { img: "cola", text: "I can ask: How much is this cola? It is 14 hryvnias." },
+        { img: "cucumber", text: "I can say: I like cucumbers but I don't like cabbage." }
+      ] },
     { k: "flash", warm: true, title: "What's this?", prompt: "What's this?",
       cards: [
         { img: "cola", say: "cola" }, { img: "ice_cream", say: "ice cream" },
@@ -64,6 +70,15 @@ window.DECK = {
         { img: "ice_cream", word: "11 hryvnias" },
         { img: "chocolate", word: "13 hryvnias" },
         { img: "bread", word: "16 hryvnias" }
+      ] },
+    { k: "type", extra: true, title: "Type the word.",
+      items: [
+        { img: "cola", word: "cola", show: "____" },
+        { img: "bread", word: "bread", show: "b___d" },
+        { img: "chocolate", word: "chocolate", show: "c_______e" },
+        { img: "water", word: "water", show: "w___r" },
+        { img: "cucumber", word: "cucumber", show: "c______r" },
+        { img: "cola", before: "It is", after: "hryvnias.", answer: "14" }
       ] },
     { k: "reward", scene: "scenes/bg_reward", line: "I can ask the price!", trophy: "crown" }
   ]

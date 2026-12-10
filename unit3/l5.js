@@ -7,6 +7,12 @@ window.DECK = {
   next: "l6.html",
   slides: [
     { k: "cover", scene: "scenes/scene_lunch" },
+    { k: "goals", pattern: "I like meat but I don't like bread.",
+      chips: ["soup", "meat", "bread", "fish", "cheese"],
+      goals: [
+        { img: "soup", text: "I can name lunch food: soup, meat, bread, fish and cheese." },
+        { img: "meat", text: "I can say: I like … but I don't like … ." }
+      ] },
     { k: "flash", warm: true, title: "What's this?", prompt: "What's this?",
       cards: [
         { img: "soup", say: "soup" }, { img: "meat", say: "meat" }, { img: "potato", say: "potatoes" },
@@ -70,6 +76,15 @@ window.DECK = {
       items: [
         { img: "meat", before: "I like meat", after: "I don't like bread.", ok: "but", options: ["but", "and", "too"], say: "I like meat but I don't like bread." },
         { img: "soup", before: "I don't like soup", after: "I like meat.", ok: "but", options: ["but", "and"], say: "I don't like soup but I like meat." }
+      ] },
+    { k: "type", extra: true, title: "Type the word.",
+      items: [
+        { img: "soup", word: "soup", show: "____" },
+        { img: "meat", word: "meat", show: "m__t" },
+        { img: "bread", word: "bread", show: "b___d" },
+        { img: "fish", word: "fish", show: "____" },
+        { img: "salad", word: "salad", show: "s___d" },
+        { img: "meat", before: "I like meat but I don't like", after: ".", answer: "bread" }
       ] },
     { k: "reward", scene: "scenes/bg_reward", line: "I can talk about lunch!", trophy: "medal" }
   ]

@@ -7,6 +7,12 @@ window.DECK = {
   next: "l12.html",
   slides: [
     { k: "cover", scene: "scenes/bg_kitchen" },
+    { k: "goals", pattern: "Wash. Peel. Cut. Make. Thread. Done!",
+      chips: ["apple", "banana", "orange", "step6_done"],
+      goals: [
+        { img: "step1_wash", text: "I can say the steps: Wash, Peel, Cut, Make, Thread, Done." },
+        { img: "banana", text: "I can say: Wash the apple. Peel the banana." }
+      ] },
     { k: "flash", warm: true, title: "What's this?", prompt: "What's this?",
       cards: [
         { img: "apple", say: "an apple" }, { img: "banana", say: "a banana" },
@@ -15,12 +21,12 @@ window.DECK = {
       ] },
     { k: "flash", book: "51, вправа 1", title: "Project work. Say the step.", prompt: "Say the step.",
       cards: [
-        { img: "step1_wash", say: "Wash. Помий." },
-        { img: "step2_peel", say: "Peel. Очисти." },
-        { img: "step3_cut", say: "Cut. Поріж." },
-        { img: "step4_make", say: "Make. Зроби." },
-        { img: "step5_thread", say: "Thread. Нанижи." },
-        { img: "step6_done", say: "Done! Готово!" }
+        { img: "step1_wash", say: "Wash." },
+        { img: "step2_peel", say: "Peel." },
+        { img: "step3_cut", say: "Cut." },
+        { img: "step4_make", say: "Make." },
+        { img: "step5_thread", say: "Thread." },
+        { img: "step6_done", say: "Done!" }
       ] },
     { k: "order", book: "51, вправа 1", title: "Put the steps in order.",
       sentences: ["Wash Peel Cut Make Thread Done"] },
@@ -31,9 +37,9 @@ window.DECK = {
         { id: "thread", label: "Thread." }, { id: "done", label: "Done!" }
       ],
       right: [
-        { id: "wash", label: "Помий." }, { id: "peel", label: "Очисти." },
-        { id: "cut", label: "Поріж." }, { id: "make", label: "Зроби." },
-        { id: "thread", label: "Нанижи." }, { id: "done", label: "Готово!" }
+        { id: "wash", img: "step1_wash", label: "wash" }, { id: "peel", img: "step2_peel", label: "peel" },
+        { id: "cut", img: "step3_cut", label: "cut" }, { id: "make", img: "step4_make", label: "make" },
+        { id: "thread", img: "step5_thread", label: "thread" }, { id: "done", img: "step6_done", label: "done" }
       ] },
     { k: "order", extra: true, title: "Say the steps.",
       sentences: ["Wash the apple.", "Peel the banana.", "Cut the orange."] },
@@ -44,6 +50,15 @@ window.DECK = {
         { img: "step1_wash", before: "", after: "the apple.", ok: "Wash", options: ["Wash", "Peel", "Cut"], say: "Wash the apple." },
         { img: "step2_peel", before: "", after: "the banana.", ok: "Peel", options: ["Wash", "Peel", "Cut"], say: "Peel the banana." },
         { img: "step3_cut", before: "", after: "the orange.", ok: "Cut", options: ["Cut", "Thread", "Peel"], say: "Cut the orange." }
+      ] },
+    { k: "type", extra: true, title: "Type the word.",
+      items: [
+        { img: "step1_wash", word: "wash", show: "____" },
+        { img: "step2_peel", word: "peel", show: "____" },
+        { img: "step3_cut", word: "cut", show: "___" },
+        { img: "apple", word: "apple", show: "a___e" },
+        { img: "banana", word: "banana", show: "b____a" },
+        { img: "apple", before: "Wash the", after: ".", answer: "apple" }
       ] },
     { k: "reward", scene: "scenes/bg_reward", line: "I can make a fruit skewer!", trophy: "star" }
   ]

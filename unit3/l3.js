@@ -10,6 +10,12 @@ window.DECK = {
   next: "l4.html",
   slides: [
     { k: "cover", scene: "scenes/bg_kitchen" },
+    { k: "goals", pattern: "I like carrots. I don't like peas.",
+      chips: ["carrot", "peas", "cabbage", "tomato", "cucumber"],
+      goals: [
+        { img: "carrot", text: "I can name vegetables: carrot, peas, cabbage, tomato and cucumber." },
+        { img: "peas", text: "I can say: I like … . I don't like … ." }
+      ] },
     { k: "flash", warm: true, title: "What's this?", prompt: "What's this?",
       cards: [
         { img: "carrot", say: "a carrot" }, { img: "cucumber", say: "a cucumber" },
@@ -118,6 +124,15 @@ window.DECK = {
         { img: "carrot", word: "carrot" }, { img: "cucumber", word: "cucumber" },
         { img: "cabbage", word: "cabbage" }, { img: "onion", word: "onion" },
         { img: "tomato", word: "tomato" }, { img: "peas", word: "peas" }
+      ] },
+    { k: "type", extra: true, title: "Type the word.",
+      items: [
+        { img: "carrot", word: "carrot", show: "c____t" },
+        { img: "peas", word: "peas", show: "____" },
+        { img: "cabbage", word: "cabbage", show: "c_____e" },
+        { img: "tomato", word: "tomato", show: "t____o" },
+        { img: "onion", word: "onion", show: "o___n" },
+        { img: "potato", word: "potato", show: "p____o" }
       ] },
     { k: "reward", scene: "scenes/bg_reward", line: "I can say what I like!", trophy: "medal" }
   ]

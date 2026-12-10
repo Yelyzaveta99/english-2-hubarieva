@@ -7,6 +7,12 @@ window.DECK = {
   next: "l7.html",
   slides: [
     { k: "cover", scene: "scenes/scene_dinner" },
+    { k: "goals", pattern: "We have got chicken and rice.",
+      chips: ["chicken", "rice", "spaghetti", "tea", "jam"],
+      goals: [
+        { img: "chicken", text: "I can name dinner food: chicken, rice, spaghetti, tea and jam." },
+        { img: "spaghetti", text: "I can say: What's for dinner? We have got … ." }
+      ] },
     { k: "flash", warm: true, title: "What's this?", prompt: "What's this?",
       cards: [
         { img: "chicken", say: "chicken" }, { img: "rice", say: "rice" }, { img: "spaghetti", say: "spaghetti" },
@@ -86,6 +92,15 @@ window.DECK = {
         { img: "chicken", word: "chicken" }, { img: "rice", word: "rice" },
         { img: "spaghetti", word: "spaghetti" }, { img: "jam", word: "jam" },
         { img: "tea", word: "tea" }, { img: "biscuits", word: "biscuits" }
+      ] },
+    { k: "type", extra: true, title: "Type the word.",
+      items: [
+        { img: "chicken", word: "chicken", show: "c_____n" },
+        { img: "rice", word: "rice", show: "____" },
+        { img: "spaghetti", word: "spaghetti", show: "s_______i" },
+        { img: "jam", word: "jam", show: "___" },
+        { img: "tea", word: "tea", show: "___" },
+        { img: "chicken", before: "We have got chicken and", after: ".", answer: "rice" }
       ] },
     { k: "reward", scene: "scenes/bg_reward", line: "I can talk about dinner!", trophy: "trophy" }
   ]

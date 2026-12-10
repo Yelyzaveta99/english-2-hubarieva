@@ -7,6 +7,12 @@ window.DECK = {
   next: "l13.html",
   slides: [
     { k: "cover", scene: "scenes/bg_pattern" },
+    { k: "goals", pattern: "I like bananas. Take them and eat them.",
+      chips: ["banana", "chicken", "biscuits", "juice"],
+      goals: [
+        { img: "banana", text: "I can tell the story about hungry Jack." },
+        { img: "juice", text: "I can say: I like bananas. Take them and eat them." }
+      ] },
     { k: "role", book: "52, вправа 1", title: "Listen, point and repeat.",
       audio: { file: "u3_p52_L12_ex1.mp3", label: "Unit 3 · Lesson 12 · Exercise 1" },
       lines: [
@@ -64,6 +70,15 @@ window.DECK = {
         { who: "Friend", right: "characters/story_2", text: "I've got bananas and yoghurt. Do you like them?" },
         { who: "Jack", left: "characters/story_2", text: "I like bananas. Thank you." },
         { who: "Friend", right: "characters/story_6", text: "No worries, Jack. We are friends." }
+      ] },
+    { k: "type", extra: true, title: "Type the word.",
+      items: [
+        { img: "banana", word: "banana", show: "b____a" },
+        { img: "chicken", word: "chicken", show: "c_____n" },
+        { img: "juice", word: "juice", show: "j___e" },
+        { img: "biscuits", word: "biscuits", show: "b______s" },
+        { img: "rice", word: "rice", show: "____" },
+        { img: "banana", before: "I like", after: ".", answer: "bananas" }
       ] },
     { k: "reward", scene: "scenes/bg_reward", line: "We are friends!", trophy: "rainbow" }
   ]

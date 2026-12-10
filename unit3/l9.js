@@ -7,6 +7,12 @@ window.DECK = {
   next: "l10.html",
   slides: [
     { k: "cover", scene: "scenes/scene_cafe_outside" },
+    { k: "goals", pattern: "I want a pizza and a glass of lemonade.",
+      chips: ["pizza", "cake", "ice_cream", "lemonade", "cola"],
+      goals: [
+        { img: "pizza", text: "I can say: I'm hungry. Let's go to the café." },
+        { img: "lemonade", text: "I can say: I want a pizza and a glass of lemonade." }
+      ] },
     { k: "flash", warm: true, title: "What's this?", prompt: "What's this?",
       cards: [
         { img: "pizza", say: "a pizza" }, { img: "cake", say: "a cake" },
@@ -71,6 +77,15 @@ window.DECK = {
       pairs: [
         { img: "pizza", word: "a pizza" }, { img: "cake", word: "a cake" },
         { img: "ice_cream", word: "ice cream" }, { img: "lemonade", word: "lemonade" }
+      ] },
+    { k: "type", extra: true, title: "Type the word.",
+      items: [
+        { img: "pizza", word: "pizza", show: "p___a" },
+        { img: "cake", word: "cake", show: "____" },
+        { img: "cola", word: "cola", show: "____" },
+        { img: "lemonade", word: "lemonade", show: "l______e" },
+        { img: "ice_cream", word: "cream", show: "c___m" },
+        { img: "pizza", before: "I want a", after: ".", answer: "pizza" }
       ] },
     { k: "reward", scene: "scenes/bg_reward", line: "I can order in a café!", trophy: "party_popper" }
   ]

@@ -7,6 +7,12 @@ window.DECK = {
   next: "l8.html",
   slides: [
     { k: "cover", scene: "scenes/scene_menu_board" },
+    { k: "goals", pattern: "I've got a cheese sandwich for breakfast.",
+      chips: ["cheese_sandwich", "soup", "chicken", "egg", "spaghetti"],
+      goals: [
+        { img: "cheese_sandwich", text: "I can say what I have for breakfast, lunch and dinner." },
+        { img: "soup", text: "I can say: I've got … for breakfast." }
+      ] },
     { k: "flash", warm: true, title: "What's this?", prompt: "What's this?",
       cards: [
         { img: "cheese_sandwich", say: "a cheese sandwich" }, { img: "egg", say: "an egg" },
@@ -75,6 +81,15 @@ window.DECK = {
       ] },
     { k: "order", extra: true, title: "Put the words in order.",
       sentences: ["What have you got for lunch?", "I've got chicken and rice."] },
+    { k: "type", extra: true, title: "Type the word.",
+      items: [
+        { img: "fish", word: "fish", show: "____" },
+        { img: "salad", word: "salad", show: "s___d" },
+        { img: "chicken", word: "chicken", show: "c_____n" },
+        { img: "rice", word: "rice", show: "____" },
+        { img: "soup", word: "soup", show: "____" },
+        { img: "cheese_sandwich", before: "I've got a cheese sandwich for", after: ".", answer: "breakfast" }
+      ] },
     { k: "reward", scene: "scenes/bg_reward", line: "I can say my menu!", trophy: "medal" }
   ]
 };

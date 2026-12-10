@@ -10,6 +10,12 @@ window.DECK = {
   next: "l2.html",
   slides: [
     { k: "cover", scene: "scenes/scene_breakfast" },
+    { k: "goals", pattern: "I have got … for breakfast.",
+      chips: ["egg", "sausage", "cheese", "bread", "tea", "milk"],
+      goals: [
+        { img: "egg", text: "I can name breakfast food: egg, sausage, cheese, bread, tea and milk." },
+        { img: "cheese_sandwich", text: "I can say: I have got … for breakfast." }
+      ] },
     { k: "flash", warm: true, title: "What's this?", prompt: "What's this?",
       cards: [
         { img: "egg", say: "an egg" }, { img: "cheese", say: "cheese" },
@@ -122,6 +128,15 @@ window.DECK = {
         { img: "egg", word: "an egg" }, { img: "cheese", word: "cheese" },
         { img: "sausage", word: "a sausage" }, { img: "bread", word: "bread" },
         { img: "tea", word: "tea" }, { img: "milk", word: "milk" }
+      ] },
+    { k: "type", extra: true, title: "Type the word.",
+      items: [
+        { img: "bread", word: "bread", show: "b___d" },
+        { img: "cheese", word: "cheese", show: "c____e" },
+        { img: "egg", word: "egg", show: "___" },
+        { img: "milk", word: "milk", show: "m__k" },
+        { img: "tea", word: "tea", show: "___" },
+        { img: "sausage", word: "sausage", show: "s_____e" }
       ] },
     { k: "reward", scene: "scenes/bg_reward", line: "I can talk about my breakfast!", trophy: "trophy" }
   ]

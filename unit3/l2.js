@@ -10,6 +10,12 @@ window.DECK = {
   next: "l3.html",
   slides: [
     { k: "cover", scene: "scenes/bg_picnic" },
+    { k: "goals", pattern: "I have got a banana. I like bananas.",
+      chips: ["apple", "banana", "pear", "grapes", "strawberry"],
+      goals: [
+        { img: "apple", text: "I can name fruit: apple, banana, pear, grapes and strawberry." },
+        { img: "banana", text: "I can say: I have got … . I like … ." }
+      ] },
     { k: "flash", warm: true, title: "What's this?", prompt: "What's this?",
       cards: [
         { img: "apple", say: "an apple" }, { img: "banana", say: "a banana" },
@@ -153,6 +159,15 @@ window.DECK = {
         { img: "pear", label: "pear", zone: "yellow", word: "pears" },
         { img: "lemon", label: "lemon", zone: "yellow", word: "lemons" },
         { img: "kiwi", label: "kiwi", zone: "green", word: "kiwis" }
+      ] },
+    { k: "type", extra: true, title: "Type the word.",
+      items: [
+        { img: "apple", word: "apple", show: "a___e" },
+        { img: "banana", word: "banana", show: "b____a" },
+        { img: "pear", word: "pear", show: "____" },
+        { img: "grapes", word: "grapes", show: "g____s" },
+        { img: "kiwi", word: "kiwi", show: "____" },
+        { img: "peach", word: "peach", show: "p___h" }
       ] },
     { k: "reward", scene: "scenes/bg_reward", line: "I can talk about fruit!", trophy: "sun" }
   ]

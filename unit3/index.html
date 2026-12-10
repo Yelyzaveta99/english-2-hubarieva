@@ -21,7 +21,9 @@ h1{margin:0;font-size:clamp(32px,5vw,58px);line-height:1;text-shadow:0 4px 0 rgb
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:22px}
 .card{display:flex;flex-direction:column;background:#fff;color:#2a1250;text-decoration:none;border-radius:26px;padding:18px 18px 16px;min-height:148px;box-shadow:0 12px 24px rgba(0,0,0,.22)}
 .card h2{margin:0;font-size:1.35rem;line-height:1.15}
-.card p{margin:.35em 0 0;font-weight:700;flex:1}
+.card p{margin:.3em 0 0;font-weight:700}
+.card .goal{color:#7a4e12;font-size:.98rem;line-height:1.25}
+.card .go{margin-top:auto}
 .card .go{align-self:flex-start;margin-top:12px;background:linear-gradient(#3fd38a,#13a05c);color:#fff;border-radius:14px;padding:.28em .75em;font-weight:800;box-shadow:0 4px 0 #0a6236}
 .mlwm{opacity:.9;font-weight:700}
 </style>
@@ -41,20 +43,20 @@ h1{margin:0;font-size:clamp(32px,5vw,58px);line-height:1;text-shadow:0 4px 0 rgb
 </div>
 <script>
 const lessons = [
-  ["l1.html","L1","My Breakfast","Мій сніданок","37–38",true],
-  ["l2.html","L2","We Like Fruit","Ми любимо фрукти","39–40",true],
-  ["l3.html","L3","I Don't Like Peas","Я не люблю зелений горошок","41",true],
-  ["l4.html","L4","What's in Your Lunchbox?","Що у твоєму ланч-боксі?","42",true],
-  ["l5.html","L5","Let's Have Lunch!","Пообідаймо!","43–44",true],
-  ["l6.html","L6","Family Dinner","Сімейна вечеря","45–46",true],
-  ["l7.html","L7","My Menu","Моє меню","47",true],
-  ["l8.html","L8","How Much Is It?","Скільки це коштує?","48",true],
-  ["l9.html","L9","Let's Go to the Café!","Ходімо до кафе!","49",true],
-  ["l10.html","L10","At the Café","У кафе","50",true],
-  ["l11.html","L11","We Are Creative","Ми — творчі","51",true],
-  ["l12.html","L12","Story Time","Час історій","52",true],
-  ["l13.html","L13","Revision","Повторення","53",true],
-  ["l14.html","L14","Revision","Повторення","54",true]
+  ["l1.html","L1","My Breakfast","Мій сніданок","37–38","I can say: I have got … for breakfast."],
+  ["l2.html","L2","We Like Fruit","Ми любимо фрукти","39–40","I can say: I have got … . I like … ."],
+  ["l3.html","L3","I Don't Like Peas","Я не люблю зелений горошок","41","I can say: I like … . I don't like … ."],
+  ["l4.html","L4","What's in Your Lunchbox?","Що у твоєму ланч-боксі?","42","I can ask: What's in your lunchbox?"],
+  ["l5.html","L5","Let's Have Lunch!","Пообідаймо!","43–44","I can say: I like … but I don't like … ."],
+  ["l6.html","L6","Family Dinner","Сімейна вечеря","45–46","I can say: We have got … for dinner."],
+  ["l7.html","L7","My Menu","Моє меню","47","I can say: I've got … for breakfast."],
+  ["l8.html","L8","How Much Is It?","Скільки це коштує?","48","I can ask: How much is it?"],
+  ["l9.html","L9","Let's Go to the Café!","Ходімо до кафе!","49","I can say: I want … . Let's go to the café."],
+  ["l10.html","L10","At the Café","У кафе","50","I can ask: How much is this …?"],
+  ["l11.html","L11","We Are Creative","Ми — творчі","51","I can say: Wash, Peel, Cut, Make."],
+  ["l12.html","L12","Story Time","Час історій","52","I can say: I like … . Take it and eat it."],
+  ["l13.html","L13","Revision","Повторення","53","I can answer: What is it? How much is it?"],
+  ["l14.html","L14","Revision","Повторення","54","I can say: I've got … for breakfast, lunch and dinner."]
 ];
 const grid = document.getElementById("grid");
 lessons.forEach(function (L) {
@@ -65,10 +67,13 @@ lessons.forEach(function (L) {
   h.textContent = L[1] + " · " + L[2];
   const p = document.createElement("p");
   p.textContent = L[3] + " · с. " + L[4];
+  const goal = document.createElement("p");
+  goal.className = "goal";
+  goal.textContent = L[5];
   const go = document.createElement("span");
   go.className = "go";
   go.textContent = "▶ Урок";
-  card.append(h, p, go);
+  card.append(h, p, goal, go);
   grid.appendChild(card);
 });
 </script>

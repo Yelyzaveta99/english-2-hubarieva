@@ -7,6 +7,12 @@ window.DECK = {
   next: "index.html",
   slides: [
     { k: "cover", scene: "scenes/scene_party" },
+    { k: "goals", pattern: "I've got … for breakfast. I've got … for lunch. I've got … for dinner.",
+      chips: ["cheese_sandwich", "soup", "chicken", "cake", "carrot"],
+      goals: [
+        { img: "cheese_sandwich", text: "I can say what I have for breakfast, lunch and dinner." },
+        { img: "cake", text: "I can name C food: carrot, cheese, chicken and cake." }
+      ] },
     { k: "multi", book: "54, вправа 3", title: "Listen and match. One picture is extra.",
       audio: { file: "u3_p54_L13_15_ex3.mp3", label: "Unit 3 · Lesson 13–15 · Exercise 3" },
       q: "Tick the pictures you hear. One picture is extra.",
@@ -61,6 +67,15 @@ window.DECK = {
         { img: "cake", word: "a cake" },
         { img: "carrot", word: "a carrot" },
         { img: "water", word: "water" }
+      ] },
+    { k: "type", extra: true, title: "Type the word.",
+      items: [
+        { img: "carrot", word: "carrot", show: "c____t" },
+        { img: "cheese", word: "cheese", show: "c____e" },
+        { img: "chicken", word: "chicken", show: "c_____n" },
+        { img: "cake", word: "cake", show: "____" },
+        { img: "soup", word: "soup", show: "____" },
+        { img: "egg", before: "I've got an egg for", after: ".", answer: "breakfast" }
       ] },
     { k: "reward", scene: "scenes/bg_reward", line: "Unit 3 is done!", trophy: "crown" }
   ]

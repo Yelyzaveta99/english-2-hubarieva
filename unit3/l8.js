@@ -7,6 +7,12 @@ window.DECK = {
   next: "l9.html",
   slides: [
     { k: "cover", scene: "scenes/scene_shop" },
+    { k: "goals", pattern: "How much is it? — It's fourteen hryvnias.",
+      chips: ["pear", "yoghurt", "jam", "milk", "coins"],
+      goals: [
+        { img: "coins", text: "I can say the numbers eleven to twenty." },
+        { img: "yoghurt", text: "I can ask: How much is it? It's … hryvnias." }
+      ] },
     { k: "pick", warm: true, title: "What number is it?",
       qs: [
         { q: "11", opts: [{ label: "eleven", ok: true }, { label: "seven" }, { label: "twelve" }] },
@@ -67,6 +73,15 @@ window.DECK = {
         { img: "coins", before: "7 + 5 =", after: "", ok: "twelve", options: ["twelve", "eleven", "twenty"], say: "twelve" },
         { img: "coins", before: "6 + 9 =", after: "", ok: "fifteen", options: ["fifteen", "fourteen", "sixteen"], say: "fifteen" },
         { img: "coins", before: "13 + 4 =", after: "", ok: "seventeen", options: ["seventeen", "fourteen", "thirteen"], say: "seventeen" }
+      ] },
+    { k: "type", extra: true, title: "Type the word.",
+      items: [
+        { img: "pear", word: "thirteen", show: "t______n" },
+        { img: "coins", word: "twenty", show: "t____y" },
+        { img: "jam", word: "eighteen", show: "e______n" },
+        { img: "milk", word: "fourteen", show: "f______n" },
+        { img: "yoghurt", word: "fifteen", show: "f_____n" },
+        { img: "coins", before: "It's", after: "hryvnias.", answer: "fourteen" }
       ] },
     { k: "reward", scene: "scenes/bg_reward", line: "I can say the price!", trophy: "coins" }
   ]

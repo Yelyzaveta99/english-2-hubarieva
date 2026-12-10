@@ -115,7 +115,6 @@
       host.classList.add("center");
       const h = el("h1", "title", "Unit 3 · Lesson " + D.n);
       const en = el("div", "h", D.title);
-      const uk = el("div", "subh", D.uk);
       const chips = el("div", "chips");
       (s.chips || D.chips || []).forEach(function (c) {
         const card = el("div", "card");
@@ -131,7 +130,7 @@
       const go = el("button", "btn green", "▶ Start");
       go.type = "button";
       go.addEventListener("click", function () { sfx("click"); window.__deck.go(1); });
-      host.append(h, en, uk, chips, name, go);
+      host.append(h, en, chips, name, go);
     },
     reward: function (host, s) {
       shell(s, host);
@@ -342,8 +341,175 @@
       cols.append(L, R);
       host.append(cols, ans);
     },
+    goals: function (host, s) {
+      shell(s, host);
+      host.appendChild(el("div", "h", "Today I will…"));
+      const list = el("div", "goals");
+      (s.goals || []).forEach(function (g) {
+        const row = el("div", "goal");
+        if (g.img) row.appendChild(img(g.img));
+        row.appendChild(el("div", null, g.text));
+        list.appendChild(row);
+      });
+      host.appendChild(list);
+      if (s.pattern) host.appendChild(el("div", "pattern", s.pattern));
+      if (s.chips && s.chips.length) {
+        const chips = el("div", "chips");
+        s.chips.forEach(function (name) {
+          const card = el("div", "card");
+          card.style.width = "calc(9*var(--u))";
+          card.style.height = "calc(9*var(--u))";
+          card.appendChild(img(name));
+          chips.appendChild(card);
+        });
+        host.appendChild(chips);
+      }
+    },
+    type: function (host, s) {
+      shell(s, host);
+      let n = 0;
+      const pic = el("div", "card");
+      pic.style.flex = "0 0 34%";
+      const row = el("div", "row");
+      const side = el("div");
+      side.style.cssText = "flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(.7*var(--u));min-width:0";
+      const prompt = el("div", "qbox");
+      const boxes = el("div", "letters");
+      const hint = el("div", "hint", "Type the word. Then press Check.");
+      const bt = el("div", "btns");
+      side.append(prompt, boxes, hint, bt);
+      row.append(pic, side);
+      host.appendChild(row);
+      function norm(v) { return (v || "").replace(/\s+/g, " ").trim().toLowerCase(); }
+      function draw() {
+        const it = s.items[n];
+        boxes.innerHTML = "";
+        bt.innerHTML = "";
+        hint.textContent = (n + 1) + " / " + s.items.length;
+        if (!it) { prompt.textContent = "Well done!"; pic.innerHTML = ""; return; }
+        pic.innerHTML = "";
+        if (it.img) pic.appendChild(img(it.img));
+        if (it.answer) {
+          prompt.textContent = "";
+          prompt.appendChild(document.createTextNode((it.before || "") + " "));
+          const input = document.createElement("input");
+          input.className = "gapin";
+          input.autocomplete = "off";
+          input.spellcheck = false;
+          input.setAttribute("aria-label", "Type the missing words");
+          prompt.appendChild(input);
+          prompt.appendChild(document.createTextNode(" " + (it.after || "")));
+          const check = el("button", "btn blue", "🔍 Check");
+          const show = el("button", "btn grey", "Show answer");
+          check.type = show.type = "button";
+          function mark(ok) {
+            input.classList.toggle("ok", ok);
+            input.classList.toggle("bad", !ok);
+            if (!ok) sfx("wrong");
+          }
+          check.addEventListener("click", function () {
+            const ok = norm(input.value) === norm(it.answer);
+            mark(ok);
+            if (ok) { addScore(2); setTimeout(function () { n++; draw(); }, 700); }
+          });
+          show.addEventListener("click", function () {
+            input.value = it.answer;
+            input.classList.add("ok");
+            input.classList.remove("bad");
+            sfx("pop");
+          });
+          input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); check.click(); } });
+          bt.append(check, show);
+          setTimeout(function () { input.focus(); }, 50);
+          return;
+        }
+        prompt.textContent = "Look and type.";
+        const chars = it.word.toLowerCase().split("");
+        const show = (it.show || chars.map(function () { return "_"; })).split("");
+        const inputs = [];
+        show.forEach(function (ch, i) {
+          const input = document.createElement("input");
+          input.maxLength = 1;
+          input.autocomplete = "off";
+          input.spellcheck = false;
+          input.dataset.letter = chars[i];
+          input.setAttribute("aria-label", "Letter " + (i + 1));
+          if (ch !== "_") {
+            input.value = ch;
+            input.disabled = true;
+            input.classList.add("given");
+          }
+          input.addEventListener("input", function () {
+            input.value = (input.value || "").slice(-1);
+            const nxt = inputs.slice(i + 1).find(function (x) { return !x.disabled; });
+            if (input.value && nxt) nxt.focus();
+          });
+          input.addEventListener("keydown", function (e) {
+            if (e.key === "Backspace" && !input.value) {
+              const prev = inputs.slice(0, i).reverse().find(function (x) { return !x.disabled; });
+              if (prev) prev.focus();
+            }
+            if (e.key === "Enter") { e.preventDefault(); doCheck(); }
+          });
+          inputs.push(input);
+          boxes.appendChild(input);
+        });
+        const check = el("button", "btn blue", "🔍 Check");
+        const reveal = el("button", "btn grey", "Show answer");
+        check.type = reveal.type = "button";
+        function doCheck() {
+          let all = true;
+          inputs.forEach(function (input) {
+            if (input.disabled && input.classList.contains("given")) return;
+            const ok = norm(input.value) === input.dataset.letter;
+            input.classList.toggle("ok", ok);
+            input.classList.toggle("bad", !ok);
+            if (!ok) all = false;
+          });
+          if (all) { addScore(2); setTimeout(function () { n++; draw(); }, 650); }
+          else sfx("wrong");
+        }
+        check.addEventListener("click", doCheck);
+        reveal.addEventListener("click", function () {
+          inputs.forEach(function (input) {
+            input.value = input.dataset.letter;
+            input.classList.add("ok");
+            input.classList.remove("bad");
+          });
+          sfx("pop");
+        });
+        bt.append(check, reveal);
+        const first = inputs.find(function (x) { return !x.disabled; });
+        if (first) setTimeout(function () { first.focus(); }, 50);
+      }
+      draw();
+    },
     role: function (host, s) {
       shell(s, host);
+      if (s.audio) {
+        const grid = el("div", "comic");
+        const count = s.lines.length;
+        grid.style.fontSize = count > 10 ? "clamp(11px,1.35*var(--u),17px)" : count > 6 ? "clamp(13px,1.65*var(--u),22px)" : "clamp(15px,2.1*var(--u),28px)";
+        s.lines.forEach(function (line) {
+          const cell = el("div", "comic-line");
+          const face = line.left || line.right;
+          if (face) cell.appendChild(img(face, "actor"));
+          const b = el("div", "bubble");
+          if (line.who) b.appendChild(el("small", null, line.who));
+          b.appendChild(document.createTextNode(line.text));
+          cell.appendChild(b);
+          grid.appendChild(cell);
+        });
+        host.appendChild(grid);
+        requestAnimationFrame(function () {
+          if (grid.scrollHeight > grid.clientHeight + 4) {
+            const scale = grid.clientHeight / grid.scrollHeight;
+            grid.style.transform = "scale(" + scale + ")";
+            grid.style.transformOrigin = "top center";
+          }
+        });
+        return;
+      }
       let i = 0, swapped = false;
       const sides = el("div", "sides");
       const left = el("div", "side");

@@ -7,6 +7,12 @@ window.DECK = {
   next: "l14.html",
   slides: [
     { k: "cover", scene: "scenes/bg_reward" },
+    { k: "goals", pattern: "What is it? — a pear. How much is it? — It's nineteen hryvnias.",
+      chips: ["strawberry", "pear", "cheese", "grapes"],
+      goals: [
+        { img: "pear", text: "I can answer: What is it? What number is it?" },
+        { img: "cheese", text: "I can say: Do you like …? Yes, I do. / No, I don't." }
+      ] },
     { k: "flash", book: "53, вправа 1", title: "Let's play. What is it?", prompt: "What is it?",
       cards: [
         { img: "strawberry", say: "a strawberry" },
@@ -68,6 +74,15 @@ window.DECK = {
         { img: "spaghetti", say: "spaghetti" }, { img: "cabbage", say: "cabbage" },
         { img: "cheese", say: "cheese" }, { img: "grapes", say: "grapes" },
         { img: "onion", say: "an onion" }, { img: "peas", say: "peas" }
+      ] },
+    { k: "type", extra: true, title: "Type the word.",
+      items: [
+        { img: "pear", word: "pear", show: "____" },
+        { img: "cheese", word: "cheese", show: "c____e" },
+        { img: "grapes", word: "grapes", show: "g____s" },
+        { img: "coins", word: "fifteen", show: "f_____n" },
+        { img: "water", word: "fourteen", show: "f______n" },
+        { img: "pear", before: "What is it? A", after: ".", answer: "pear" }
       ] },
     { k: "reward", scene: "scenes/bg_reward", line: "I remember Unit 3!", trophy: "crown" }
   ]
