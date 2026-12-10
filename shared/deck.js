@@ -1092,7 +1092,18 @@
   stage.style.background = D.gradient;
 
   const top = el("header", "top");
-  top.appendChild(el("span", "pill", "🍎 Unit 3 · L" + D.n + " " + D.title));
+  const back = el("span");
+  back.style.display = "flex";
+  back.style.gap = "6px";
+  back.style.alignItems = "center";
+  back.style.minWidth = "0";
+  const home = el("a", "pill", "Home");
+  home.href = "../index.html";
+  const unit = el("a", "pill", "← Unit 3");
+  unit.href = "index.html";
+  const tag = el("span", "pill", "L" + D.n);
+  back.append(home, unit, tag);
+  top.appendChild(back);
   top.appendChild(el("span", "mlwm", "MovaLand"));
   const right = el("span");
   right.style.display = "flex";

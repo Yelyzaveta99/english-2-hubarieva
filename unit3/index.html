@@ -17,16 +17,12 @@ a{color:#fff}
 h1{margin:0;font-size:clamp(32px,5vw,58px);line-height:1;text-shadow:0 4px 0 rgba(0,0,0,.18)}
 .sub{margin:.2em 0 0;font-size:1.25rem}
 .back{background:rgba(255,255,255,.18);color:#fff;text-decoration:none;border-radius:999px;padding:.35em .9em;font-weight:800}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:22px}
-.card{background:#fff;color:#2a1250;border-radius:26px;padding:16px 16px 14px;box-shadow:0 12px 24px rgba(0,0,0,.22)}
-.card h2{margin:0;font-size:1.45rem}
-.card p{margin:.25em 0 .6em;font-weight:700}
-.card a.go{display:inline-block;background:linear-gradient(#3fd38a,#13a05c);color:#fff;text-decoration:none;border-radius:14px;padding:.35em .8em;font-weight:800;box-shadow:0 4px 0 #0a6236}
-.soon{opacity:.72}
-.badge{display:inline-block;background:#efe4d4;color:#7a6244;border-radius:999px;padding:.1em .6em;font-weight:800;font-size:.9rem}
-.copy{margin-top:8px;display:flex;gap:6px}
-.copy input{flex:1;font:inherit;font-size:.78rem;border-radius:10px;border:2px solid #ead9c4;padding:.3em .4em;color:#2a1250;min-width:0}
-.copy button{border:0;border-radius:10px;background:#ffd23f;font-weight:800;cursor:pointer;padding:.3em .6em}
+.lead{margin:14px 0 0;font-size:1.15rem;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:22px}
+.card{display:flex;flex-direction:column;background:#fff;color:#2a1250;text-decoration:none;border-radius:26px;padding:18px 18px 16px;min-height:148px;box-shadow:0 12px 24px rgba(0,0,0,.22)}
+.card h2{margin:0;font-size:1.35rem;line-height:1.15}
+.card p{margin:.35em 0 0;font-weight:700;flex:1}
+.card .go{align-self:flex-start;margin-top:12px;background:linear-gradient(#3fd38a,#13a05c);color:#fff;border-radius:14px;padding:.28em .75em;font-weight:800;box-shadow:0 4px 0 #0a6236}
 .mlwm{opacity:.9;font-weight:700}
 </style>
 </head>
@@ -40,11 +36,10 @@ h1{margin:0;font-size:clamp(32px,5vw,58px);line-height:1;text-shadow:0 4px 0 rgb
     </div>
     <a class="back" href="../index.html">Усі юніти</a>
   </div>
-  <p>Кожен урок — окрема презентація 16:9. Кнопка «Код для Genially» копіює iframe.</p>
+  <p class="lead">14 уроків. Натисніть картку — урок відкриється тут же.</p>
   <div class="grid" id="grid"></div>
 </div>
 <script>
-const BASE = "https://yelyzaveta99.github.io/english-2-hubarieva/unit3/";
 const lessons = [
   ["l1.html","L1","My Breakfast","Мій сніданок","37–38",true],
   ["l2.html","L2","We Like Fruit","Ми любимо фрукти","39–40",true],
@@ -63,40 +58,17 @@ const lessons = [
 ];
 const grid = document.getElementById("grid");
 lessons.forEach(function (L) {
-  const card = document.createElement("article");
-  card.className = "card" + (L[5] ? "" : " soon");
+  const card = document.createElement("a");
+  card.className = "card";
+  card.href = L[0];
   const h = document.createElement("h2");
   h.textContent = L[1] + " · " + L[2];
   const p = document.createElement("p");
   p.textContent = L[3] + " · с. " + L[4];
-  card.append(h, p);
-  if (L[5]) {
-    const a = document.createElement("a");
-    a.className = "go";
-    a.href = L[0];
-    a.textContent = "▶ Урок";
-    const url = BASE + L[0];
-    const snip = '<iframe src="' + url + '" width="100%" height="600" style="border:0" allowfullscreen></iframe>';
-    const row = document.createElement("div");
-    row.className = "copy";
-    const input = document.createElement("input");
-    input.readOnly = true;
-    input.value = snip;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.textContent = "Код для Genially";
-    btn.addEventListener("click", function () {
-      input.select();
-      navigator.clipboard.writeText(snip).then(function () { btn.textContent = "Скопійовано"; });
-    });
-    row.append(input, btn);
-    card.append(a, row);
-  } else {
-    const b = document.createElement("span");
-    b.className = "badge";
-    b.textContent = "Скоро";
-    card.appendChild(b);
-  }
+  const go = document.createElement("span");
+  go.className = "go";
+  go.textContent = "▶ Урок";
+  card.append(h, p, go);
   grid.appendChild(card);
 });
 </script>

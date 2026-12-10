@@ -15,7 +15,7 @@ button,input{font:inherit}
   padding:calc(.6*var(--u)) calc(1.2*var(--u));font-weight:800;
   font-size:clamp(14px,2.2*var(--u),28px);z-index:5;flex:0 0 auto}
 .pill{background:rgba(255,255,255,.18);border-radius:999px;padding:.12em .7em;border:0;color:#fff;font-weight:800;white-space:nowrap}
-button.pill{cursor:pointer}
+button.pill,a.pill{cursor:pointer;text-decoration:none;color:#fff;display:inline-block}
 .mlwm{font-weight:700;letter-spacing:.02em;font-size:clamp(12px,2.4*var(--u),22px);opacity:.9;text-shadow:0 2px 0 rgba(0,0,0,.25);pointer-events:none}
 .dots{display:flex;gap:calc(.45*var(--u));justify-content:center;flex-wrap:wrap;padding:0 calc(1*var(--u)) calc(.3*var(--u));z-index:5}
 .dots button{width:calc(1.5*var(--u));height:calc(1.5*var(--u));min-width:12px;min-height:12px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.25);padding:0;cursor:pointer}
