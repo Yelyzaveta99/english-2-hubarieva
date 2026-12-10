@@ -1,18 +1,76 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Англійська мова. 2 клас — Губарєва</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Англійська мова. 2 клас — MovaLand</title>
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Baloo 2","Trebuchet MS",system-ui,sans-serif;color:#fff;
+  background:radial-gradient(circle at 30% 0%,#7a3fb8 0,#3a1470 48%,#1d0a40 100%)}
+.wrap{width:min(1100px,calc(100% - 28px));margin:0 auto;padding:28px 0 56px}
+h1{margin:0;font-size:clamp(40px,7vw,78px);line-height:.95;text-shadow:0 4px 0 #ff2e93}
+.sub{font-size:clamp(18px,2.4vw,28px);max-width:720px}
+.note{background:#fff;color:#2a1250;border-radius:26px;padding:16px 18px;box-shadow:0 12px 28px rgba(0,0,0,.25);font-size:1.15rem}
+.note h2{margin:0 0 .3em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:18px}
+.card{display:block;background:#fff;color:#2a1250;text-decoration:none;border-radius:24px;padding:16px;min-height:170px;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.card.go{outline:4px solid #ffd23f}
+.card.soon{opacity:.78}
+.num{width:48px;height:48px;border-radius:16px;background:#ffd23f;display:grid;place-items:center;font-weight:800;font-size:1.4rem}
+.card h2{margin:.4em 0 0;font-size:1.35rem}
+.uk{margin:.15em 0;font-weight:700;color:#5a4578}
+.badge{display:inline-block;margin-top:8px;background:#13a05c;color:#fff;border-radius:999px;padding:.12em .7em;font-weight:800}
+.badge.soon{background:#efe4d4;color:#7a6244}
+.mlwm{font-weight:700;letter-spacing:.02em;opacity:.9}
+</style>
 </head>
 <body>
-  <div id="app"></div>
-  <script src="js/course.js"></script>
-  <script src="js/engine.js"></script>
-  <script>renderHome();</script>
+<div class="wrap">
+  <div class="mlwm">MovaLand</div>
+  <h1>English 2</h1>
+  <p class="sub">Англійська мова. 2 клас · Губарєва, Павліченко, Залюбовська</p>
+  <section class="note">
+    <h2>Для батьків</h2>
+    <p>Сайт іде за підручником «Англійська мова. 2 клас» (Ранок, 2024). Зараз відкритий Unit 3 «Tasty Food / Смачна їжа». Кожен урок — коротка презентація. На картці уроку є код iframe для Genially. Інші юніти — скоро.</p>
+  </section>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+const units = [
+  [1,"My Family and Friends","Моя сім'я і друзі","5–20",null],
+  [2,"My School","Моя школа","21–36",null],
+  [3,"Tasty Food","Смачна їжа","37–54","unit3/index.html"],
+  [4,"Our Holidays","Наші свята","55–75",null],
+  [5,"Time For Fun","Час для розваг","76–97",null],
+  [6,"This Is Me!","Це я!","98–118",null],
+  [7,"Our World","Наш світ","119–137",null]
+];
+const grid = document.getElementById("grid");
+units.forEach(function (u) {
+  const card = document.createElement(u[4] ? "a" : "div");
+  card.className = "card" + (u[4] ? " go" : " soon");
+  if (u[4]) card.href = u[4];
+  const num = document.createElement("div");
+  num.className = "num";
+  num.textContent = u[0];
+  const h = document.createElement("h2");
+  h.textContent = u[1];
+  const uk = document.createElement("p");
+  uk.className = "uk";
+  uk.textContent = u[2];
+  const pages = document.createElement("p");
+  pages.textContent = "Сторінки " + u[3];
+  const b = document.createElement("span");
+  b.className = "badge" + (u[4] ? "" : " soon");
+  b.textContent = u[4] ? "Відкрито" : "Скоро";
+  card.append(num, h, uk, pages, b);
+  grid.appendChild(card);
+});
+</script>
 </body>
 </html>
