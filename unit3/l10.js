@@ -13,13 +13,7 @@ window.DECK = {
         { img: "cola", text: "I can ask: How much is this cola? It is 14 hryvnias." },
         { img: "cucumber", text: "I can say: I like cucumbers but I don't like cabbage." }
       ] },
-    { k: "flash", warm: true, title: "What's this?", prompt: "What's this?",
-      cards: [
-        { img: "cola", say: "cola" }, { img: "ice_cream", say: "ice cream" },
-        { img: "water", say: "water" }, { img: "bread", say: "bread" },
-        { img: "chocolate", say: "chocolate" }, { img: "cucumber", say: "a cucumber" },
-        { img: "cabbage", say: "cabbage" }
-      ] },
+
     { k: "match", book: "50, вправа 3", title: "Match, ask and answer.",
       model: "How much is this cola? It is 14 hryvnias.",
       left: [
@@ -71,6 +65,13 @@ window.DECK = {
         { img: "chocolate", word: "13 hryvnias" },
         { img: "bread", word: "16 hryvnias" }
       ] },
+    { k: "flash", extra: true, title: "Recall the words. Tap a card.", prompt: "What's this?",
+      cards: [
+        { img: "cola", say: "cola" }, { img: "ice_cream", say: "ice cream" },
+        { img: "water", say: "water" }, { img: "bread", say: "bread" },
+        { img: "chocolate", say: "chocolate" }, { img: "cucumber", say: "a cucumber" },
+        { img: "cabbage", say: "cabbage" }
+      ] },,
     { k: "type", extra: true, title: "Type the word.",
       items: [
         { img: "cola", word: "cola", show: "____" },
@@ -80,6 +81,12 @@ window.DECK = {
         { img: "cucumber", word: "cucumber", show: "c______r" },
         { img: "cola", before: "It is", after: "hryvnias.", answer: "14" }
       ] },
+        { k: "check", items: [
+      { img: "cola", q: "How much is this cola?", opts: ["14 hryvnias", "11 hryvnias"], ok: 0 },
+      { q: "I like cucumbers but I don't like …", opts: ["cabbage", "cucumbers"], ok: 0 },
+      { img: "chocolate", q: "How much is this chocolate?", opts: ["13 hryvnias", "16 hryvnias"], ok: 0 },
+      { img: "water", q: "How much is this water?", opts: ["19 hryvnias", "14 hryvnias"], ok: 0 }
+    ] },
     { k: "reward", scene: "scenes/bg_reward", line: "I can ask the price!", trophy: "crown" }
   ]
 };

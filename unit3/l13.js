@@ -84,6 +84,12 @@ window.DECK = {
         { img: "water", word: "fourteen", show: "f______n" },
         { img: "pear", before: "What is it? A", after: ".", answer: "pear" }
       ] },
+        { k: "check", items: [
+      { img: "pear", q: "What is it?", opts: ["a pear", "a peach"], ok: 0 },
+      { q: "15", opts: ["fifteen", "five", "fifty"], ok: 0 },
+      { img: "juice", q: "How much is the juice?", opts: ["nineteen hryvnias", "nine hryvnias"], ok: 0 },
+      { q: "Do you like cheese?", opts: ["Yes, I do.", "Yes, I have."], ok: 0 }
+    ] },
     { k: "reward", scene: "scenes/bg_reward", line: "I remember Unit 3!", trophy: "crown" }
   ]
 };

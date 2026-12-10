@@ -13,12 +13,7 @@ window.DECK = {
         { img: "step1_wash", text: "I can say the steps: Wash, Peel, Cut, Make, Thread, Done." },
         { img: "banana", text: "I can say: Wash the apple. Peel the banana." }
       ] },
-    { k: "flash", warm: true, title: "What's this?", prompt: "What's this?",
-      cards: [
-        { img: "apple", say: "an apple" }, { img: "banana", say: "a banana" },
-        { img: "orange", say: "an orange" }, { img: "grapes", say: "grapes" },
-        { img: "carrot", say: "a carrot" }, { img: "kiwi", say: "a kiwi" }
-      ] },
+
     { k: "flash", book: "51, вправа 1", title: "Project work. Say the step.", prompt: "Say the step.",
       cards: [
         { img: "step1_wash", say: "Wash." },
@@ -51,6 +46,12 @@ window.DECK = {
         { img: "step2_peel", before: "", after: "the banana.", ok: "Peel", options: ["Wash", "Peel", "Cut"], say: "Peel the banana." },
         { img: "step3_cut", before: "", after: "the orange.", ok: "Cut", options: ["Cut", "Thread", "Peel"], say: "Cut the orange." }
       ] },
+    { k: "flash", extra: true, title: "Recall the words. Tap a card.", prompt: "What's this?",
+      cards: [
+        { img: "apple", say: "an apple" }, { img: "banana", say: "a banana" },
+        { img: "orange", say: "an orange" }, { img: "grapes", say: "grapes" },
+        { img: "carrot", say: "a carrot" }, { img: "kiwi", say: "a kiwi" }
+      ] },,
     { k: "type", extra: true, title: "Type the word.",
       items: [
         { img: "step1_wash", word: "wash", show: "____" },
@@ -60,6 +61,12 @@ window.DECK = {
         { img: "banana", word: "banana", show: "b____a" },
         { img: "apple", before: "Wash the", after: ".", answer: "apple" }
       ] },
+        { k: "check", items: [
+      { img: "step1_wash", q: "Step 1", opts: ["Wash", "Cut", "Done"], ok: 0 },
+      { img: "banana", q: "Peel the …", opts: ["banana", "apple"], ok: 0 },
+      { img: "orange", q: "Cut the …", opts: ["orange", "water"], ok: 0 },
+      { img: "step6_done", q: "Last step", opts: ["Done", "Wash"], ok: 0 }
+    ] },
     { k: "reward", scene: "scenes/bg_reward", line: "I can make a fruit skewer!", trophy: "star" }
   ]
 };

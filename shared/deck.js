@@ -183,109 +183,74 @@
     },
     flash: function (host, s) {
       shell(s, host);
-      const cards = s.cards.slice();
-      let qi = shuffle(cards.map(function (_, i) { return i; }));
-      let idx = 0, answered = false, again = {};
-      const prog = el("div", "prog");
-      cards.forEach(function (_, i) { const d = el("i"); d.id = "fp" + i; prog.appendChild(d); });
-      const row = el("div", "row");
-      const pic = el("div", "card");
-      pic.style.flex = "1.2";
-      const side = el("div");
-      side.style.flex = "1";
-      side.style.display = "flex";
-      side.style.flexDirection = "column";
-      side.style.justifyContent = "center";
-      side.style.gap = "calc(.6*var(--u))";
-      const prompt = el("div", "qbox", s.prompt || "What's this?");
-      const ans = el("div", "ans");
-      const hint = el("div", "hint", "Say it out loud, then press Check.");
-      const bt = el("div");
-      side.append(prompt, ans, hint, bt);
-      row.append(pic, side);
-      host.append(prog, row);
-      function show() {
-        if (idx >= qi.length) { hint.textContent = "All done!"; bt.innerHTML = ""; ans.classList.add("on"); ans.textContent = "Well done!"; return; }
-        const i = qi[idx];
-        const c = cards[i];
-        answered = false;
-        pic.innerHTML = "";
-        if (c.chars) c.chars.forEach(function (n) { const im = img(n, "actor"); pic.appendChild(im); });
-        else pic.appendChild(img(c.img));
-        ans.classList.remove("on"); ans.textContent = "";
-        hint.textContent = "Say it out loud, then press Check.";
-        bt.innerHTML = "";
-        buttons(bt, "check", { check: check });
-        host.querySelectorAll(".prog i").forEach(function (e) { e.classList.remove("c"); });
-      }
-      function check() {
-        if (answered) return;
-        answered = true;
-        const c = cards[qi[idx]];
-        ans.textContent = c.say;
-        ans.classList.add("on");
-        sfx("pop"); sfx("flip");
-        bt.innerHTML = "";
-        buttons(bt, "judge", { judge: judge });
-      }
-      function judge(ok) {
-        const i = qi[idx];
-        const dot = document.getElementById("fp" + i);
-        if (ok) { addScore(again[i] ? 1 : 2); if (dot) dot.classList.add("d"); idx++; }
-        else { sfx("wrong"); if (!again[i]) { again[i] = 1; qi.push(i); } else if (dot) dot.classList.add("d"); idx++; }
-        setTimeout(show, 350);
-      }
-      show();
+      host.appendChild(el("div", "hint", (s.prompt || "Say the word.") + " Tap a card to see it."));
+      const grid = el("div", "flipgrid");
+      const n = (s.cards || []).length;
+      const cols = n <= 3 ? n : n <= 4 ? 4 : n <= 6 ? 3 : 4;
+      grid.style.gridTemplateColumns = "repeat(" + Math.max(cols, 1) + ",1fr)";
+      (s.cards || []).forEach(function (c) {
+        const b = el("button", "flipcard");
+        b.type = "button";
+        if (c.img) b.appendChild(img(c.img));
+        const said = el("div", "said", c.say);
+        b.appendChild(said);
+        b.addEventListener("click", function () {
+          b.classList.toggle("open");
+          sfx(b.classList.contains("open") ? "flip" : "pop");
+        });
+        grid.appendChild(b);
+      });
+      host.appendChild(grid);
     },
     pick: function (host, s) {
       shell(s, host);
-      let qn = 0;
-      const qEl = el("div", "qbox");
-      const opts = el("div", "opts");
-      const ans = el("div", "ans");
-      const hint = el("div", "hint", "");
-      host.append(qEl, opts, ans, hint);
-      function draw() {
-        const q = s.qs[qn];
-        if (!q) { hint.textContent = "Well done!"; return; }
-        qEl.innerHTML = "";
-        qEl.appendChild(document.createTextNode(q.q));
-        (q.pics || []).forEach(function (p) { const im = img(p, "actor"); im.style.height = "calc(7*var(--u))"; qEl.appendChild(im); });
-        opts.innerHTML = "";
-        ans.classList.remove("on");
+      const wrap = el("div", "qstack");
+      (s.qs || []).forEach(function (q) {
+        const block = el("div", "qrow");
+        const lab = el("div", "qlab", q.q);
+        (q.pics || []).forEach(function (name) {
+          const im = img(name, "food");
+          im.style.height = "calc(4.2*var(--u))";
+          im.style.width = "calc(4.2*var(--u))";
+          lab.appendChild(im);
+        });
+        const opts = el("div", "opts");
         let tries = 0;
         q.opts.forEach(function (o) {
           const b = el("button", "opt");
           b.type = "button";
-          (o.imgs || (o.img ? [o.img] : [])).forEach(function (n) { b.appendChild(img(n)); });
-          b.appendChild(el("span", null, o.label));
+          (o.imgs || (o.img ? [o.img] : [])).forEach(function (name) { b.appendChild(img(name)); });
+          if (o.label) b.appendChild(el("span", null, o.label));
           b.addEventListener("click", function () {
-            if (b.disabled) return;
+            if (block.dataset.done) return;
             if (o.ok) {
               b.classList.add("good");
-              sfx("correct"); addScore(tries ? 1 : 2);
+              block.dataset.done = "1";
+              sfx("correct");
               opts.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
-              if (q.say) { ans.textContent = q.say; ans.classList.add("on"); hint.textContent = "Now say the sentence."; }
-              setTimeout(function () { qn++; draw(); }, 900);
+              if (q.say) lab.textContent = q.say;
             } else {
               tries++;
               b.classList.add("bad");
               sfx("wrong");
-              setTimeout(function () { b.classList.remove("bad"); }, 400);
+              setTimeout(function () { b.classList.remove("bad"); }, 350);
               if (tries >= 2) {
-                opts.querySelectorAll("button").forEach(function (x, i) {
-                  x.disabled = true;
-                  if (q.opts[i].ok) x.classList.add("good");
+                q.opts.forEach(function (op, i) {
+                  const btn = opts.querySelectorAll("button")[i];
+                  btn.disabled = true;
+                  if (op.ok) btn.classList.add("good");
                 });
-                if (q.say) { ans.textContent = q.say; ans.classList.add("on"); }
-                setTimeout(function () { qn++; draw(); }, 1100);
+                block.dataset.done = "1";
+                if (q.say) lab.textContent = q.say;
               }
             }
           });
           opts.appendChild(b);
         });
-      }
-      draw();
+        block.append(lab, opts);
+        wrap.appendChild(block);
+      });
+      host.appendChild(wrap);
     },
     match: function (host, s) {
       shell(s, host);
@@ -367,122 +332,90 @@
     },
     type: function (host, s) {
       shell(s, host);
-      let n = 0;
-      const pic = el("div", "card");
-      pic.style.flex = "0 0 34%";
-      const row = el("div", "row");
-      const side = el("div");
-      side.style.cssText = "flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(.7*var(--u));min-width:0";
-      const prompt = el("div", "qbox");
-      const boxes = el("div", "letters");
-      const hint = el("div", "hint", "Type the word. Then press Check.");
-      const bt = el("div", "btns");
-      side.append(prompt, boxes, hint, bt);
-      row.append(pic, side);
-      host.appendChild(row);
+      const grid = el("div", "typegrid");
+      const n = (s.items || []).length;
+      grid.style.gridTemplateColumns = "repeat(" + (n > 4 ? 3 : 2) + ",1fr)";
+      const jobs = [];
       function norm(v) { return (v || "").replace(/\s+/g, " ").trim().toLowerCase(); }
-      function draw() {
-        const it = s.items[n];
-        boxes.innerHTML = "";
-        bt.innerHTML = "";
-        hint.textContent = (n + 1) + " / " + s.items.length;
-        if (!it) { prompt.textContent = "Well done!"; pic.innerHTML = ""; return; }
-        pic.innerHTML = "";
-        if (it.img) pic.appendChild(img(it.img));
+      (s.items || []).forEach(function (it) {
+        const cell = el("div", "typecell");
+        if (it.img) cell.appendChild(img(it.img));
         if (it.answer) {
-          prompt.textContent = "";
-          prompt.appendChild(document.createTextNode((it.before || "") + " "));
+          cell.appendChild(el("div", null, (it.before || "") + " ___ " + (it.after || "")));
           const input = document.createElement("input");
           input.className = "gapin";
           input.autocomplete = "off";
           input.spellcheck = false;
-          input.setAttribute("aria-label", "Type the missing words");
-          prompt.appendChild(input);
-          prompt.appendChild(document.createTextNode(" " + (it.after || "")));
-          const check = el("button", "btn blue", "🔍 Check");
-          const show = el("button", "btn grey", "Show answer");
-          check.type = show.type = "button";
-          function mark(ok) {
-            input.classList.toggle("ok", ok);
-            input.classList.toggle("bad", !ok);
-            if (!ok) sfx("wrong");
-          }
-          check.addEventListener("click", function () {
-            const ok = norm(input.value) === norm(it.answer);
-            mark(ok);
-            if (ok) { addScore(2); setTimeout(function () { n++; draw(); }, 700); }
+          input.setAttribute("aria-label", "Type here");
+          cell.appendChild(input);
+          jobs.push({ kind: "gap", input: input, answer: it.answer });
+        } else {
+          const chars = it.word.toLowerCase().split("");
+          const show = (it.show || "_".repeat(chars.length)).split("");
+          const row = el("div", "letters");
+          const inputs = [];
+          show.forEach(function (ch, i) {
+            const input = document.createElement("input");
+            input.maxLength = 1;
+            input.autocomplete = "off";
+            input.spellcheck = false;
+            input.dataset.letter = chars[i] || "";
+            input.setAttribute("aria-label", "Letter " + (i + 1));
+            if (ch !== "_") { input.value = ch; input.disabled = true; input.classList.add("given"); }
+            input.addEventListener("input", function () {
+              input.value = (input.value || "").slice(-1);
+              const nxt = inputs.slice(i + 1).find(function (x) { return !x.disabled; });
+              if (input.value && nxt) nxt.focus();
+            });
+            input.addEventListener("keydown", function (e) {
+              if (e.key === "Backspace" && !input.value) {
+                const prev = inputs.slice(0, i).reverse().find(function (x) { return !x.disabled; });
+                if (prev) prev.focus();
+              }
+            });
+            inputs.push(input);
+            row.appendChild(input);
           });
-          show.addEventListener("click", function () {
-            input.value = it.answer;
-            input.classList.add("ok");
-            input.classList.remove("bad");
-            sfx("pop");
-          });
-          input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); check.click(); } });
-          bt.append(check, show);
-          setTimeout(function () { input.focus(); }, 50);
-          return;
+          cell.appendChild(row);
+          jobs.push({ kind: "letters", inputs: inputs });
         }
-        prompt.textContent = "Look and type.";
-        const chars = it.word.toLowerCase().split("");
-        const show = (it.show || chars.map(function () { return "_"; })).split("");
-        const inputs = [];
-        show.forEach(function (ch, i) {
-          const input = document.createElement("input");
-          input.maxLength = 1;
-          input.autocomplete = "off";
-          input.spellcheck = false;
-          input.dataset.letter = chars[i];
-          input.setAttribute("aria-label", "Letter " + (i + 1));
-          if (ch !== "_") {
-            input.value = ch;
-            input.disabled = true;
-            input.classList.add("given");
-          }
-          input.addEventListener("input", function () {
-            input.value = (input.value || "").slice(-1);
-            const nxt = inputs.slice(i + 1).find(function (x) { return !x.disabled; });
-            if (input.value && nxt) nxt.focus();
-          });
-          input.addEventListener("keydown", function (e) {
-            if (e.key === "Backspace" && !input.value) {
-              const prev = inputs.slice(0, i).reverse().find(function (x) { return !x.disabled; });
-              if (prev) prev.focus();
-            }
-            if (e.key === "Enter") { e.preventDefault(); doCheck(); }
-          });
-          inputs.push(input);
-          boxes.appendChild(input);
-        });
-        const check = el("button", "btn blue", "🔍 Check");
-        const reveal = el("button", "btn grey", "Show answer");
-        check.type = reveal.type = "button";
-        function doCheck() {
-          let all = true;
-          inputs.forEach(function (input) {
-            if (input.disabled && input.classList.contains("given")) return;
-            const ok = norm(input.value) === input.dataset.letter;
-            input.classList.toggle("ok", ok);
-            input.classList.toggle("bad", !ok);
+        grid.appendChild(cell);
+      });
+      const hint = el("div", "hint", "Type, then press Check.");
+      const bt = el("div", "btns");
+      const check = el("button", "btn blue", "🔍 Check");
+      const reveal = el("button", "btn grey", "Show answer");
+      check.type = reveal.type = "button";
+      check.addEventListener("click", function () {
+        let all = true;
+        jobs.forEach(function (job) {
+          if (job.kind === "gap") {
+            const ok = norm(job.input.value) === norm(job.answer);
+            job.input.classList.toggle("ok", ok);
+            job.input.classList.toggle("bad", !ok);
             if (!ok) all = false;
-          });
-          if (all) { addScore(2); setTimeout(function () { n++; draw(); }, 650); }
-          else sfx("wrong");
-        }
-        check.addEventListener("click", doCheck);
-        reveal.addEventListener("click", function () {
-          inputs.forEach(function (input) {
-            input.value = input.dataset.letter;
-            input.classList.add("ok");
-            input.classList.remove("bad");
-          });
-          sfx("pop");
+          } else {
+            job.inputs.forEach(function (input) {
+              if (input.disabled && input.classList.contains("given")) return;
+              const ok = norm(input.value) === input.dataset.letter;
+              input.classList.toggle("ok", ok);
+              input.classList.toggle("bad", !ok);
+              if (!ok) all = false;
+            });
+          }
         });
-        bt.append(check, reveal);
-        const first = inputs.find(function (x) { return !x.disabled; });
-        if (first) setTimeout(function () { first.focus(); }, 50);
-      }
-      draw();
+        if (all) { addScore(2); hint.textContent = "Well done!"; }
+        else { sfx("wrong"); hint.textContent = "Try again."; }
+      });
+      reveal.addEventListener("click", function () {
+        jobs.forEach(function (job) {
+          if (job.kind === "gap") { job.input.value = job.answer; job.input.classList.add("ok"); job.input.classList.remove("bad"); }
+          else job.inputs.forEach(function (input) { input.value = input.dataset.letter; input.classList.add("ok"); input.classList.remove("bad"); });
+        });
+        sfx("pop");
+      });
+      bt.append(check, reveal);
+      host.append(grid, hint, bt);
     },
     role: function (host, s) {
       shell(s, host);
@@ -547,32 +480,28 @@
     },
     order: function (host, s) {
       shell(s, host);
-      let n = 0;
-      const prompt = el("div", "qbox", "Put the words in order.");
-      const slots = el("div", "slots");
-      const pool = el("div", "pool");
-      const ans = el("div", "ans");
-      const hint = el("div", "hint", "Tap a word. Tap it again to put it back.");
-      host.append(prompt, slots, pool, ans, hint);
-      function tokens(sentence) {
-        return sentence.replace(/[.!?]+$/, "").split(/\s+/);
-      }
-      function draw() {
-        const sentence = s.sentences[n];
-        if (!sentence) { hint.textContent = "Well done! Read them again."; return; }
-        const words = tokens(sentence);
+      const stack = el("div", "qstack");
+      (s.sentences || []).forEach(function (sentence) {
+        const words = sentence.replace(/[.!?]+$/, "").split(/\s+/);
+        const box = el("div", "orow");
+        const slots = el("div", "slots");
+        const pool = el("div", "pool");
         let built = [];
-        ans.classList.remove("on");
+        const bag = shuffle(words.map(function (w, i) { return { w: w, i: i }; }));
         function paint() {
           slots.innerHTML = "";
-          built.forEach(function (w, idx) {
-            const t = el("button", "tile", w.w);
+          built.forEach(function (item, idx) {
+            const t = el("button", "tile", item.w);
             t.type = "button";
-            t.addEventListener("click", function () { built.splice(idx, 1); paint(); pool.querySelectorAll("button").forEach(function (b) { if (b.dataset.i === String(idx) && b.disabled) { /* restored below */ } }); refill(); });
+            t.addEventListener("click", function () {
+              if (box.dataset.done) return;
+              built.splice(idx, 1);
+              paint();
+              refill();
+            });
             slots.appendChild(t);
           });
         }
-        const bag = shuffle(words.map(function (w, i) { return { w: w, i: i }; }));
         function refill() {
           pool.innerHTML = "";
           bag.forEach(function (item) {
@@ -580,7 +509,7 @@
             const t = el("button", "tile", item.w);
             t.type = "button";
             t.addEventListener("click", function () {
-              if (built.length >= words.length) return;
+              if (box.dataset.done) return;
               built.push(item);
               sfx("pop");
               paint();
@@ -588,81 +517,66 @@
               if (built.length === words.length) {
                 const got = built.map(function (x) { return x.w; }).join(" ");
                 if (got === words.join(" ")) {
-                  ans.textContent = sentence;
-                  ans.classList.add("on");
-                  sfx("correct"); addScore(2);
-                  hint.textContent = "Read it aloud.";
-                  setTimeout(function () { n++; draw(); }, 1100);
+                  box.dataset.done = "1";
+                  box.style.outline = "3px solid #3fd38a";
+                  sfx("correct");
+                  addScore(1);
                 } else {
                   sfx("wrong");
-                  slots.classList.add("bad");
-                  hint.textContent = "Try again.";
-                  setTimeout(function () { slots.classList.remove("bad"); built = []; paint(); refill(); }, 500);
+                  built = [];
+                  paint();
+                  refill();
                 }
               }
             });
             pool.appendChild(t);
           });
         }
-        paint(); refill();
-      }
-      draw();
+        paint();
+        refill();
+        box.append(slots, pool);
+        stack.appendChild(box);
+      });
+      host.appendChild(stack);
     },
     gap: function (host, s) {
       shell(s, host);
-      let n = 0;
-      const row = el("div", "row");
-      const pic = el("div", "card");
-      const side = el("div");
-      side.style.flex = "1.2";
-      side.style.display = "flex";
-      side.style.flexDirection = "column";
-      side.style.justifyContent = "center";
-      side.style.gap = "calc(.5*var(--u))";
-      const q = el("div", "qbox");
-      const bank = el("div", "pool");
-      const ans = el("div", "ans");
-      row.append(pic, side);
-      side.append(q, bank, ans);
-      host.appendChild(row);
-      function draw() {
-        const it = s.items[n];
-        if (!it) { q.textContent = "Well done!"; bank.innerHTML = ""; return; }
-        pic.innerHTML = "";
-        pic.appendChild(img(it.img));
-        q.textContent = it.before + " ___ " + (it.after || "");
-        bank.innerHTML = "";
-        ans.classList.remove("on");
+      const stack = el("div", "qstack");
+      (s.items || []).forEach(function (it) {
+        const row = el("div", "grow");
+        if (it.img) row.appendChild(img(it.img));
+        const lab = el("div", "qlab", (it.before || "") + " ___ " + (it.after || ""));
+        const bank = el("div", "opts");
         let tries = 0;
-        shuffle(it.options).forEach(function (op) {
+        shuffle(it.options || []).forEach(function (op) {
           const b = el("button", "tile", op);
           b.type = "button";
           b.addEventListener("click", function () {
+            if (row.dataset.done) return;
             if (op === it.ok) {
-              sfx("correct"); addScore(tries ? 1 : 2);
-              q.textContent = it.before + " " + it.ok + " " + (it.after || "");
-              ans.textContent = (it.say || q.textContent);
-              ans.classList.add("on");
+              row.dataset.done = "1";
+              lab.textContent = ((it.before || "") + " " + it.ok + " " + (it.after || "")).replace(/\s+/g, " ").trim();
               bank.innerHTML = "";
-              setTimeout(function () { n++; draw(); }, 900);
+              sfx("correct");
+              addScore(1);
             } else {
               tries++;
               b.classList.add("bad");
               sfx("wrong");
-              setTimeout(function () { b.classList.remove("bad"); }, 350);
+              setTimeout(function () { b.classList.remove("bad"); }, 300);
               if (tries >= 2) {
-                q.textContent = it.before + " " + it.ok + " " + (it.after || "");
-                ans.textContent = it.ok;
-                ans.classList.add("on");
+                row.dataset.done = "1";
+                lab.textContent = ((it.before || "") + " " + it.ok + " " + (it.after || "")).replace(/\s+/g, " ").trim();
                 bank.innerHTML = "";
-                setTimeout(function () { n++; draw(); }, 900);
               }
             }
           });
           bank.appendChild(b);
         });
-      }
-      draw();
+        row.append(lab, bank);
+        stack.appendChild(row);
+      });
+      host.appendChild(stack);
     },
     sort: function (host, s) {
       shell(s, host);
@@ -866,39 +780,24 @@
     },
     scramble: function (host, s) {
       shell(s, host);
-      let n = 0;
-      const row = el("div", "row");
-      const pic = el("div", "card");
-      const side = el("div");
-      side.style.flex = "1";
-      side.style.display = "flex";
-      side.style.flexDirection = "column";
-      side.style.gap = "calc(.4*var(--u))";
-      side.style.justifyContent = "center";
-      const slots = el("div", "slots");
-      const pool = el("div", "pool");
-      const ans = el("div", "ans");
-      side.append(slots, pool, ans);
-      row.append(pic, side);
-      host.appendChild(row);
-      function draw() {
-        const it = s.items[n];
-        if (!it) { ans.textContent = "Well done!"; ans.classList.add("on"); return; }
-        pic.innerHTML = "";
-        pic.appendChild(img(it.img));
+      const stack = el("div", "qstack");
+      (s.items || []).forEach(function (it) {
+        const row = el("div", "grow");
+        row.appendChild(img(it.img));
+        const slots = el("div", "slots");
+        const pool = el("div", "pool");
         const letters = it.letters.slice();
         let built = [];
-        ans.classList.remove("on");
+        const bag = shuffle(letters.map(function (ch, i) { return { ch: ch, i: i }; }));
         function paint() {
           slots.innerHTML = "";
-          built.forEach(function (ch, idx) {
-            const t = el("button", "tile", ch.ch);
+          built.forEach(function (item, idx) {
+            const t = el("button", "tile", item.ch);
             t.type = "button";
-            t.addEventListener("click", function () { built.splice(idx, 1); paint(); refill(); });
+            t.addEventListener("click", function () { if (row.dataset.done) return; built.splice(idx, 1); paint(); refill(); });
             slots.appendChild(t);
           });
         }
-        const bag = shuffle(letters.map(function (ch, i) { return { ch: ch, i: i }; }));
         function refill() {
           pool.innerHTML = "";
           bag.forEach(function (item) {
@@ -906,142 +805,77 @@
             const t = el("button", "tile", item.ch);
             t.type = "button";
             t.addEventListener("click", function () {
+              if (row.dataset.done) return;
               built.push(item);
-              sfx("pop");
-              paint(); refill();
+              paint();
+              refill();
               if (built.length === letters.length) {
                 const got = built.map(function (x) { return x.ch; }).join("");
-                if (got === it.word) {
-                  ans.textContent = it.word;
-                  ans.classList.add("on");
-                  addScore(2);
-                  setTimeout(function () { n++; draw(); }, 800);
-                } else {
-                  sfx("wrong");
-                  setTimeout(function () { built = []; paint(); refill(); }, 400);
-                }
+                if (got === it.word) { row.dataset.done = "1"; sfx("correct"); addScore(1); }
+                else { sfx("wrong"); built = []; paint(); refill(); }
               }
             });
             pool.appendChild(t);
           });
         }
         paint(); refill();
-      }
-      draw();
+        const col = el("div");
+        col.style.flex = "1";
+        col.append(slots, pool);
+        row.appendChild(col);
+        stack.appendChild(row);
+      });
+      host.appendChild(stack);
     },
     speed: function (host, s) {
-      shell(s, host);
-      const bar = el("div", "timer");
-      const fill = document.createElement("i");
-      bar.appendChild(fill);
-      const card = el("div", "card");
-      card.style.flex = "1";
-      const ans = el("div", "ans");
-      const hint = el("div", "hint", "Say the word. Press ✔.");
-      const bt = el("div", "btns");
-      let i = 0, said = 0, running = true, left = s.seconds || 45, timerOn = false, iv = null;
-      const queue = shuffle(s.cards);
-      function show() {
-        if (!running) return;
-        const c = queue[i % queue.length];
-        card.innerHTML = "";
-        card.appendChild(img(c.img));
-        ans.classList.remove("on");
-        ans.textContent = c.say;
-      }
-      function tick() {
-        left -= 0.2;
-        fill.style.width = Math.max(0, left / (s.seconds || 45) * 100) + "%";
-        if (left <= 5 && Math.round(left * 5) % 5 === 0) sfx("tick");
-        if (left <= 0) { running = false; clearInterval(iv); hint.textContent = "You said " + said + " words!"; ans.classList.add("on"); ans.textContent = "Stop!"; }
-      }
-      const yes = el("button", "btn green", "✔ I said it!");
-      const no = el("button", "btn grey", "✘ Next");
-      yes.type = no.type = "button";
-      yes.addEventListener("click", function () {
-        if (!running) return;
-        ans.classList.add("on");
-        said++; addScore(1);
-        hint.textContent = "You said " + said + ".";
-        i++;
-        setTimeout(show, 400);
-      });
-      no.addEventListener("click", function () { if (!running) return; sfx("wrong"); i++; show(); });
-      const tog = el("button", "btn", "⏱ Timer off");
-      tog.type = "button";
-      tog.addEventListener("click", function () {
-        timerOn = !timerOn;
-        bar.classList.toggle("on", timerOn);
-        tog.textContent = timerOn ? "⏱ Timer on" : "⏱ Timer off";
-        if (timerOn && !iv) iv = setInterval(tick, 200);
-        sfx("click");
-      });
-      bt.append(yes, no, tog);
-      host.append(bar, card, ans, hint, bt);
-      show();
+      s.prompt = s.prompt || "Say the word, then tap the card.";
+      RENDER.flash(host, s);
     },
     spot: function (host, s) {
       shell(s, host);
-      let round = 0, hidden = null, revealed = false;
-      const grid = el("div", "grid");
+      const pool = (s.pool || []).slice();
+      const set = shuffle(pool).slice(0, Math.min(6, pool.length));
+      const hidden = set[Math.floor(Math.random() * set.length)];
+      const grid = el("div", "flipgrid");
       grid.style.gridTemplateColumns = "repeat(3,1fr)";
-      const ans = el("div", "ans");
-      const hint = el("div", "hint", "Look, then press Hide.");
-      const bt = el("div", "btns");
-      host.append(grid, ans, hint, bt);
-      function draw() {
-        revealed = false;
-        const set = shuffle(s.pool).slice(0, 6);
-        hidden = set[Math.floor(Math.random() * set.length)];
-        grid.innerHTML = "";
-        set.forEach(function (id) {
-          const cell = el("div", "card");
-          cell.dataset.id = id;
-          cell.appendChild(img(id));
-          grid.appendChild(cell);
-        });
-        ans.classList.remove("on");
-        bt.innerHTML = "";
-        const hide = el("button", "btn", "Hide!");
-        hide.type = "button";
-        hide.addEventListener("click", function () {
-          sfx("whoosh");
-          const cell = grid.querySelector('[data-id="' + hidden + '"]');
-          cell.innerHTML = "?";
-          cell.style.fontSize = "clamp(28px,5*var(--u),60px)";
-          cell.style.fontWeight = "800";
-          bt.innerHTML = "";
-          const check = el("button", "btn blue", "🔍 Check");
-          check.type = "button";
-          check.addEventListener("click", function () {
-            if (revealed) return;
-            revealed = true;
-            cell.innerHTML = "";
-            cell.appendChild(img(hidden));
-            ans.textContent = PH[hidden] || hidden;
-            ans.classList.add("on");
-            sfx("flip");
-            const ok = el("button", "btn green", "✔ I said it!");
-            ok.type = "button";
-            ok.addEventListener("click", function () {
-              addScore(2); round++;
-              if (round >= (s.rounds || 5)) { hint.textContent = "Well done!"; bt.innerHTML = ""; }
-              else draw();
+      set.forEach(function (id) {
+        const cell = el("div", "flipcard");
+        if (id === hidden) cell.appendChild(el("div", "said", "?"));
+        else cell.appendChild(img(id));
+        grid.appendChild(cell);
+      });
+      const bank = el("div", "pool");
+      let tries = 0;
+      shuffle(set).forEach(function (id) {
+        const b = el("button", "tile", PH[id] || id);
+        b.type = "button";
+        b.addEventListener("click", function () {
+          if (bank.dataset.done) return;
+          if (id === hidden) {
+            bank.dataset.done = "1";
+            grid.querySelectorAll(".flipcard").forEach(function (cell, i) {
+              if (set[i] === hidden) { cell.innerHTML = ""; cell.appendChild(img(hidden)); }
             });
-            bt.appendChild(ok);
-          });
-          bt.appendChild(check);
-          hint.textContent = "What's missing? Say the word.";
+            b.classList.add("good");
+            sfx("correct");
+            addScore(2);
+          } else {
+            tries++;
+            b.classList.add("bad");
+            sfx("wrong");
+            setTimeout(function () { b.classList.remove("bad"); }, 300);
+          }
         });
-        bt.appendChild(hide);
-      }
-      draw();
+        bank.appendChild(b);
+      });
+      host.append(el("div", "hint", "What's missing? Tap the word."), grid, bank);
     },
     multi: function (host, s) {
       shell(s, host);
       const q = el("div", "qbox", s.q);
-      const opts = el("div", "opts");
-      opts.style.flexWrap = "wrap";
+      const opts = el("div", "optgrid");
+      const cols = s.opts.length > 6 ? 4 : s.opts.length > 4 ? 3 : Math.max(s.opts.length, 1);
+      opts.style.gridTemplateColumns = "repeat(" + cols + ",1fr)";
       const ans = el("div", "ans");
       const hint = el("div", "hint", "Tap every picture you hear, then Check.");
       let tries = 0;
@@ -1049,8 +883,6 @@
       s.opts.forEach(function (o, i) {
         const b = el("button", "opt");
         b.type = "button";
-        b.style.maxWidth = "22%";
-        b.style.flex = "1 1 18%";
         b.appendChild(img(o.img));
         b.appendChild(el("span", null, o.label));
         b.addEventListener("click", function () {
@@ -1133,124 +965,136 @@
     },
     yesno: function (host, s) {
       shell(s, host);
-      let n = 0;
-      const pic = el("div", "card");
-      pic.style.flex = "0 0 40%";
-      const row = el("div", "row");
-      const side = el("div");
-      side.style.flex = "1";
-      side.style.display = "flex";
-      side.style.flexDirection = "column";
-      side.style.justifyContent = "center";
-      side.style.gap = "calc(.6*var(--u))";
-      const q = el("div", "qbox");
-      const bt = el("div", "btns");
-      const ans = el("div", "ans");
-      side.append(q, bt, ans);
-      row.append(pic, side);
-      host.appendChild(row);
-      function draw() {
-        const c = s.cards[n];
-        if (!c) { q.textContent = "Well done!"; bt.innerHTML = ""; return; }
-        pic.innerHTML = "";
-        pic.appendChild(img(c.img));
-        q.textContent = c.q;
-        ans.classList.remove("on");
-        bt.innerHTML = "";
-        [["Yes, I do.", "yes", "btn green"], ["No, I don't.", "no", "btn grey"]].forEach(function (pair) {
-          const b = el("button", pair[2], pair[0]);
+      const grid = el("div", "ynogrid");
+      const n = (s.cards || []).length;
+      grid.style.gridTemplateColumns = "repeat(" + (n > 4 ? 3 : 2) + ",1fr)";
+      (s.cards || []).forEach(function (c) {
+        const card = el("div", "ynocard");
+        if (c.img) card.appendChild(img(c.img));
+        card.appendChild(el("p", null, c.q));
+        const row = el("div", "btns");
+        [["Yes, I do.", "yes", "yes"], ["No, I don't.", "no", "no"]].forEach(function (pair) {
+          const b = el("button", "mini2 " + pair[2], pair[0]);
           b.type = "button";
           b.addEventListener("click", function () {
+            if (card.dataset.done) return;
             const good = c.any || c.answer === pair[1];
             if (good) {
-              sfx("correct"); addScore(1);
-              ans.textContent = pair[0];
-              ans.classList.add("on");
-              setTimeout(function () { n++; draw(); }, 600);
+              card.dataset.done = "1";
+              b.classList.add("good");
+              sfx("correct");
+              addScore(1);
             } else {
               sfx("wrong");
               b.classList.add("bad");
               setTimeout(function () { b.classList.remove("bad"); }, 300);
             }
           });
-          bt.appendChild(b);
+          row.appendChild(b);
         });
-      }
-      draw();
+        card.appendChild(row);
+        grid.appendChild(card);
+      });
+      host.appendChild(grid);
     },
     count: function (host, s) {
       shell(s, host);
-      let n = 0;
-      const grid = el("div", "grid");
-      grid.style.gridTemplateColumns = "repeat(5,1fr)";
-      const ans = el("div", "ans");
-      const bank = el("div", "pool");
-      host.append(grid, ans, bank);
+      const stack = el("div", "qstack");
       const words = ["","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"];
-      function draw() {
-        const it = s.items[n];
-        if (!it) { ans.textContent = "Well done!"; ans.classList.add("on"); return; }
-        grid.innerHTML = "";
-        for (let i = 0; i < it.n; i++) grid.appendChild(img(it.img));
-        bank.innerHTML = "";
-        ans.classList.remove("on");
+      (s.items || []).forEach(function (it) {
+        const row = el("div", "grow");
+        const pics = el("div", "strip");
+        for (let i = 0; i < it.n; i++) pics.appendChild(img(it.img));
+        const bank = el("div", "opts");
         let tries = 0;
-        shuffle(it.options).forEach(function (op) {
+        (it.options || []).forEach(function (op) {
           const b = el("button", "tile", op.label);
           b.type = "button";
           b.addEventListener("click", function () {
-            if (op.ok) {
-              addScore(tries ? 1 : 2);
-              ans.textContent = "I have got " + words[it.n] + " " + (it.plural || "pears") + ".";
-              ans.classList.add("on");
-              setTimeout(function () { n++; draw(); }, 800);
-            } else {
-              tries++; sfx("wrong");
-              if (tries >= 2) {
-                ans.textContent = words[it.n];
-                ans.classList.add("on");
-                setTimeout(function () { n++; draw(); }, 800);
-              }
-            }
+            if (row.dataset.done) return;
+            if (op.ok) { row.dataset.done = "1"; sfx("correct"); addScore(1); b.classList.add("good"); }
+            else { tries++; sfx("wrong"); b.classList.add("bad"); setTimeout(function () { b.classList.remove("bad"); }, 300); }
           });
           bank.appendChild(b);
         });
-      }
-      draw();
+        row.append(pics, bank);
+        stack.appendChild(row);
+      });
+      host.appendChild(stack);
     },
     price: function (host, s) {
       shell(s, host);
-      let n = 0;
-      const row = el("div", "row");
-      const pic = el("div", "card");
-      const side = el("div");
-      side.style.cssText = "flex:1;display:flex;flex-direction:column;justify-content:center;gap:calc(.5*var(--u))";
-      const q = el("div", "qbox", "How much is it?");
-      const tag = el("div", "ans");
-      const bt = el("div");
-      side.append(q, tag, bt);
-      row.append(pic, side);
-      host.appendChild(row);
-      function draw() {
-        const it = s.items[n];
-        if (!it) { q.textContent = "Well done!"; return; }
-        pic.innerHTML = "";
-        pic.appendChild(img(it.img));
-        const badge = el("div", null, it.tag);
-        badge.style.cssText = "font-size:clamp(28px,6*var(--u),64px);font-weight:800;background:#ffe08a;color:#7a3b00;border-radius:16px;padding:.1em .5em;transform:rotate(-8deg)";
-        pic.appendChild(badge);
-        tag.classList.remove("on");
-        bt.innerHTML = "";
-        buttons(bt, "check", { check: function () {
-          tag.textContent = it.say;
-          tag.classList.add("on");
+      host.appendChild(el("div", "hint", "How much is it? Tap a card."));
+      const grid = el("div", "pricegrid");
+      const n = (s.items || []).length;
+      grid.style.gridTemplateColumns = "repeat(" + (n > 3 ? 3 : Math.max(n, 1)) + ",1fr)";
+      (s.items || []).forEach(function (it) {
+        const card = el("button", "pricecard");
+        card.type = "button";
+        card.appendChild(img(it.img));
+        card.appendChild(el("div", "tag", it.tag));
+        const say = el("div", null, "");
+        card.appendChild(say);
+        card.addEventListener("click", function () {
+          say.textContent = it.say;
+          card.disabled = true;
           sfx("flip");
-          bt.innerHTML = "";
-          buttons(bt, "judge", { judge: function (ok) { if (ok) addScore(2); else sfx("wrong"); n++; setTimeout(draw, 300); } });
-        }});
-      }
-      draw();
-    }
+          addScore(1);
+        });
+        grid.appendChild(card);
+      });
+      host.appendChild(grid);
+    },
+
+    check: function (host, s) {
+      shell(s, host);
+      host.appendChild(el("div", "h", "I can…"));
+      const stack = el("div", "qstack");
+      (s.items || []).forEach(function (it) {
+        const row = el("div", "qrow");
+        const lab = el("div", "qlab", it.q);
+        if (it.img) {
+          const im = img(it.img);
+          im.style.height = "calc(4.5*var(--u))";
+          im.style.width = "calc(4.5*var(--u))";
+          lab.appendChild(im);
+        }
+        const opts = el("div", "opts");
+        let tries = 0;
+        (it.opts || []).forEach(function (label, i) {
+          const b = el("button", "opt");
+          b.type = "button";
+          b.appendChild(el("span", null, label));
+          b.addEventListener("click", function () {
+            if (row.dataset.done) return;
+            const good = (it.ok === i) || (it.answer && label === it.answer);
+            if (good) {
+              row.dataset.done = "1";
+              b.classList.add("good");
+              sfx("correct");
+              addScore(1);
+              opts.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+            } else {
+              tries++;
+              b.classList.add("bad");
+              sfx("wrong");
+              setTimeout(function () { b.classList.remove("bad"); }, 300);
+              if (tries >= 2) {
+                row.dataset.done = "1";
+                opts.querySelectorAll("button").forEach(function (x, j) {
+                  x.disabled = true;
+                  if (j === it.ok) x.classList.add("good");
+                });
+              }
+            }
+          });
+          opts.appendChild(b);
+        });
+        row.append(lab, opts);
+        stack.appendChild(row);
+      });
+      host.appendChild(stack);
+    },
   };
 
   const stage = document.getElementById("stage");
@@ -1324,7 +1168,7 @@
     prev.disabled = i === 0;
     if (sections[i]._open) sections[i]._open();
     const reward = sections[i].querySelector && sections[i].querySelector("#rewardScore");
-    if (D.slides[i].k === "reward" && sections[i]._open) { /* called above */ }
+    if (D.slides[i] && D.slides[i].k === "reward" && sections[i]._open) { /* called above */ }
     try { history.replaceState(null, "", "#" + (i + 1)); } catch (e) {}
   }
   prev.addEventListener("click", function () { sfx("click"); go(cur - 1); });

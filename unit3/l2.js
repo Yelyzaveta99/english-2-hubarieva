@@ -16,14 +16,7 @@ window.DECK = {
         { img: "apple", text: "I can name fruit: apple, banana, pear, grapes and strawberry." },
         { img: "banana", text: "I can say: I have got … . I like … ." }
       ] },
-    { k: "flash", warm: true, title: "What's this?", prompt: "What's this?",
-      cards: [
-        { img: "apple", say: "an apple" }, { img: "banana", say: "a banana" },
-        { img: "pear", say: "a pear" }, { img: "peach", say: "a peach" },
-        { img: "cherries", say: "cherries" }, { img: "kiwi", say: "a kiwi" },
-        { img: "orange", say: "an orange" }, { img: "grapes", say: "grapes" },
-        { img: "strawberry", say: "a strawberry" }
-      ] },
+
     { k: "role", book: "39, вправа 1", title: "Listen and repeat.",
       audio: { file: "u3_p39_L2_ex1.mp3", label: "Unit 3 · Lesson 2 · Exercise 1" },
       lines: [
@@ -160,6 +153,14 @@ window.DECK = {
         { img: "lemon", label: "lemon", zone: "yellow", word: "lemons" },
         { img: "kiwi", label: "kiwi", zone: "green", word: "kiwis" }
       ] },
+    { k: "flash", extra: true, title: "Recall the words. Tap a card.", prompt: "What's this?",
+      cards: [
+        { img: "apple", say: "an apple" }, { img: "banana", say: "a banana" },
+        { img: "pear", say: "a pear" }, { img: "peach", say: "a peach" },
+        { img: "cherries", say: "cherries" }, { img: "kiwi", say: "a kiwi" },
+        { img: "orange", say: "an orange" }, { img: "grapes", say: "grapes" },
+        { img: "strawberry", say: "a strawberry" }
+      ] },,
     { k: "type", extra: true, title: "Type the word.",
       items: [
         { img: "apple", word: "apple", show: "a___e" },
@@ -169,6 +170,12 @@ window.DECK = {
         { img: "kiwi", word: "kiwi", show: "____" },
         { img: "peach", word: "peach", show: "p___h" }
       ] },
+        { k: "check", items: [
+      { img: "banana", q: "I have got a banana. I like …", opts: ["bananas", "banana"], ok: 0 },
+      { img: "pear", q: "One pear.", opts: ["a pear", "pears"], ok: 0 },
+      { img: "grapes", q: "What have you got?", opts: ["grapes", "a grape"], ok: 0 },
+      { img: "strawberry", q: "I like …", opts: ["strawberries", "strawberry"], ok: 0 }
+    ] },
     { k: "reward", scene: "scenes/bg_reward", line: "I can talk about fruit!", trophy: "sun" }
   ]
 };

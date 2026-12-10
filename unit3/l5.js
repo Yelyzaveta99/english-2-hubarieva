@@ -13,12 +13,7 @@ window.DECK = {
         { img: "soup", text: "I can name lunch food: soup, meat, bread, fish and cheese." },
         { img: "meat", text: "I can say: I like … but I don't like … ." }
       ] },
-    { k: "flash", warm: true, title: "What's this?", prompt: "What's this?",
-      cards: [
-        { img: "soup", say: "soup" }, { img: "meat", say: "meat" }, { img: "potato", say: "potatoes" },
-        { img: "cucumber", say: "a cucumber" }, { img: "bread", say: "bread" }, { img: "fish", say: "fish" },
-        { img: "salad", say: "salad" }, { img: "cheese", say: "cheese" }, { img: "strawberry", say: "strawberries" }
-      ] },
+
     { k: "role", book: "43, вправа 1", title: "Listen and repeat.",
       audio: { file: "u3_p43_L5_ex1.mp3", label: "Unit 3 · Lesson 5 · Exercise 1" },
       lines: [
@@ -77,6 +72,12 @@ window.DECK = {
         { img: "meat", before: "I like meat", after: "I don't like bread.", ok: "but", options: ["but", "and", "too"], say: "I like meat but I don't like bread." },
         { img: "soup", before: "I don't like soup", after: "I like meat.", ok: "but", options: ["but", "and"], say: "I don't like soup but I like meat." }
       ] },
+    { k: "flash", extra: true, title: "Recall the words. Tap a card.", prompt: "What's this?",
+      cards: [
+        { img: "soup", say: "soup" }, { img: "meat", say: "meat" }, { img: "potato", say: "potatoes" },
+        { img: "cucumber", say: "a cucumber" }, { img: "bread", say: "bread" }, { img: "fish", say: "fish" },
+        { img: "salad", say: "salad" }, { img: "cheese", say: "cheese" }, { img: "strawberry", say: "strawberries" }
+      ] },,
     { k: "type", extra: true, title: "Type the word.",
       items: [
         { img: "soup", word: "soup", show: "____" },
@@ -86,6 +87,12 @@ window.DECK = {
         { img: "salad", word: "salad", show: "s___d" },
         { img: "meat", before: "I like meat but I don't like", after: ".", answer: "bread" }
       ] },
+        { k: "check", items: [
+      { img: "soup", q: "What is it?", opts: ["soup", "fish", "bread"], ok: 0 },
+      { q: "I like meat ___ I don't like bread.", opts: ["but", "and"], ok: 0 },
+      { q: "I like soup but I don't like …", opts: ["fish", "soup"], ok: 0 },
+      { img: "meat", q: "I like …", opts: ["meat", "bread"], ok: 0 }
+    ] },
     { k: "reward", scene: "scenes/bg_reward", line: "I can talk about lunch!", trophy: "medal" }
   ]
 };

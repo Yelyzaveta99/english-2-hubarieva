@@ -13,12 +13,7 @@ window.DECK = {
         { img: "pizza", text: "I can say: I'm hungry. Let's go to the café." },
         { img: "lemonade", text: "I can say: I want a pizza and a glass of lemonade." }
       ] },
-    { k: "flash", warm: true, title: "What's this?", prompt: "What's this?",
-      cards: [
-        { img: "pizza", say: "a pizza" }, { img: "cake", say: "a cake" },
-        { img: "ice_cream", say: "an ice cream" }, { img: "lemonade", say: "lemonade" },
-        { img: "cola", say: "cola" }, { img: "wallet", say: "money" }
-      ] },
+
     { k: "role", book: "49, вправа 1", title: "Listen and repeat.",
       audio: { file: "u3_p49_L9_10_ex1.mp3", label: "Unit 3 · Lesson 9–10 · Exercise 1" },
       lines: [
@@ -78,6 +73,12 @@ window.DECK = {
         { img: "pizza", word: "a pizza" }, { img: "cake", word: "a cake" },
         { img: "ice_cream", word: "ice cream" }, { img: "lemonade", word: "lemonade" }
       ] },
+    { k: "flash", extra: true, title: "Recall the words. Tap a card.", prompt: "What's this?",
+      cards: [
+        { img: "pizza", say: "a pizza" }, { img: "cake", say: "a cake" },
+        { img: "ice_cream", say: "an ice cream" }, { img: "lemonade", say: "lemonade" },
+        { img: "cola", say: "cola" }, { img: "wallet", say: "money" }
+      ] },,
     { k: "type", extra: true, title: "Type the word.",
       items: [
         { img: "pizza", word: "pizza", show: "p___a" },
@@ -87,6 +88,12 @@ window.DECK = {
         { img: "ice_cream", word: "cream", show: "c___m" },
         { img: "pizza", before: "I want a", after: ".", answer: "pizza" }
       ] },
+        { k: "check", items: [
+      { img: "pizza", q: "I'm hungry. I want a …", opts: ["pizza", "water"], ok: 0 },
+      { q: "9 + 3 + 8 =", opts: ["20", "18", "15"], ok: 0 },
+      { q: "Let's go to the …", opts: ["café", "school"], ok: 0 },
+      { img: "lemonade", q: "I want a glass of …", opts: ["lemonade", "tea"], ok: 0 }
+    ] },
     { k: "reward", scene: "scenes/bg_reward", line: "I can order in a café!", trophy: "party_popper" }
   ]
 };

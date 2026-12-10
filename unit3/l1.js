@@ -16,14 +16,7 @@ window.DECK = {
         { img: "egg", text: "I can name breakfast food: egg, sausage, cheese, bread, tea and milk." },
         { img: "cheese_sandwich", text: "I can say: I have got … for breakfast." }
       ] },
-    { k: "flash", warm: true, title: "What's this?", prompt: "What's this?",
-      cards: [
-        { img: "egg", say: "an egg" }, { img: "cheese", say: "cheese" },
-        { img: "sausage", say: "a sausage" }, { img: "bread", say: "bread" },
-        { img: "cheese_sandwich", say: "a cheese sandwich" },
-        { img: "sausage_sandwich", say: "a sausage sandwich" },
-        { img: "tea", say: "a cup of tea" }, { img: "milk", say: "a glass of milk" }
-      ] },
+
     { k: "role", book: "37, вправа 1", title: "Listen and repeat.",
       audio: { file: "u3_p37_L1_ex1.mp3", label: "Unit 3 · Lesson 1 · Exercise 1" },
       lines: [
@@ -129,6 +122,14 @@ window.DECK = {
         { img: "sausage", word: "a sausage" }, { img: "bread", word: "bread" },
         { img: "tea", word: "tea" }, { img: "milk", word: "milk" }
       ] },
+    { k: "flash", extra: true, title: "Recall the words. Tap a card.", prompt: "What's this?",
+      cards: [
+        { img: "egg", say: "an egg" }, { img: "cheese", say: "cheese" },
+        { img: "sausage", say: "a sausage" }, { img: "bread", say: "bread" },
+        { img: "cheese_sandwich", say: "a cheese sandwich" },
+        { img: "sausage_sandwich", say: "a sausage sandwich" },
+        { img: "tea", say: "a cup of tea" }, { img: "milk", say: "a glass of milk" }
+      ] },,
     { k: "type", extra: true, title: "Type the word.",
       items: [
         { img: "bread", word: "bread", show: "b___d" },
@@ -138,6 +139,12 @@ window.DECK = {
         { img: "tea", word: "tea", show: "___" },
         { img: "sausage", word: "sausage", show: "s_____e" }
       ] },
+        { k: "check", items: [
+      { img: "cheese", q: "What is it?", opts: ["cheese", "bread", "milk"], ok: 0 },
+      { img: "tea", q: "I have got a cup of …", opts: ["tea", "milk", "egg"], ok: 0 },
+      { q: "She ___ got a sandwich.", opts: ["has", "have"], ok: 0 },
+      { q: "I have got bread ___ breakfast.", opts: ["for", "to", "at"], ok: 0 }
+    ] },
     { k: "reward", scene: "scenes/bg_reward", line: "I can talk about my breakfast!", trophy: "trophy" }
   ]
 };

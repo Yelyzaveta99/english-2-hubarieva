@@ -83,6 +83,12 @@ window.DECK = {
         { img: "yoghurt", word: "fifteen", show: "f_____n" },
         { img: "coins", before: "It's", after: "hryvnias.", answer: "fourteen" }
       ] },
+        { k: "check", items: [
+      { q: "14", opts: ["fourteen", "forty", "four"], ok: 0 },
+      { img: "yoghurt", q: "How much is this yoghurt?", opts: ["14 hrn", "13 hrn"], ok: 0 },
+      { q: "eight + three =", opts: ["eleven", "twelve"], ok: 0 },
+      { img: "jam", q: "How much is this jam?", opts: ["18 hrn", "16 hrn"], ok: 0 }
+    ] },
     { k: "reward", scene: "scenes/bg_reward", line: "I can say the price!", trophy: "coins" }
   ]
 };

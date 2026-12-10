@@ -80,6 +80,12 @@ window.DECK = {
         { img: "rice", word: "rice", show: "____" },
         { img: "banana", before: "I like", after: ".", answer: "bananas" }
       ] },
+        { k: "check", items: [
+      { img: "banana", q: "Jack likes …", opts: ["bananas", "yoghurt"], ok: 0 },
+      { q: "Take ___ and eat them.", opts: ["them", "it"], ok: 0 },
+      { img: "juice", q: "Jack likes …", opts: ["juice", "a sandwich"], ok: 0 },
+      { q: "I'm ___ . Thank you, guys.", opts: ["full", "hungry"], ok: 0 }
+    ] },
     { k: "reward", scene: "scenes/bg_reward", line: "We are friends!", trophy: "rainbow" }
   ]
 };

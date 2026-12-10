@@ -13,13 +13,7 @@ window.DECK = {
         { img: "cheese_sandwich", text: "I can say what I have for breakfast, lunch and dinner." },
         { img: "soup", text: "I can say: I've got … for breakfast." }
       ] },
-    { k: "flash", warm: true, title: "What's this?", prompt: "What's this?",
-      cards: [
-        { img: "cheese_sandwich", say: "a cheese sandwich" }, { img: "egg", say: "an egg" },
-        { img: "sausage", say: "a sausage" }, { img: "soup", say: "soup" },
-        { img: "fish", say: "fish" }, { img: "meat", say: "meat" },
-        { img: "spaghetti", say: "spaghetti" }, { img: "chicken", say: "chicken" }, { img: "potato", say: "potato" }
-      ] },
+
     { k: "role", book: "47, вправа 1", title: "Listen and repeat.",
       audio: { file: "u3_p47_L7_ex1.mp3", label: "Unit 3 · Lesson 7 · Exercise 1" },
       lines: [
@@ -81,6 +75,13 @@ window.DECK = {
       ] },
     { k: "order", extra: true, title: "Put the words in order.",
       sentences: ["What have you got for lunch?", "I've got chicken and rice."] },
+    { k: "flash", extra: true, title: "Recall the words. Tap a card.", prompt: "What's this?",
+      cards: [
+        { img: "cheese_sandwich", say: "a cheese sandwich" }, { img: "egg", say: "an egg" },
+        { img: "sausage", say: "a sausage" }, { img: "soup", say: "soup" },
+        { img: "fish", say: "fish" }, { img: "meat", say: "meat" },
+        { img: "spaghetti", say: "spaghetti" }, { img: "chicken", say: "chicken" }, { img: "potato", say: "potato" }
+      ] },,
     { k: "type", extra: true, title: "Type the word.",
       items: [
         { img: "fish", word: "fish", show: "____" },
@@ -90,6 +91,12 @@ window.DECK = {
         { img: "soup", word: "soup", show: "____" },
         { img: "cheese_sandwich", before: "I've got a cheese sandwich for", after: ".", answer: "breakfast" }
       ] },
+        { k: "check", items: [
+      { img: "cheese_sandwich", q: "I've got a cheese sandwich for …", opts: ["breakfast", "dinner"], ok: 0 },
+      { q: "Jack has got a sausage and …", opts: ["peas", "cake"], ok: 0 },
+      { img: "chicken", q: "What is it?", opts: ["chicken", "fish", "jam"], ok: 0 },
+      { q: "I've got soup for …", opts: ["lunch", "breakfast"], ok: 0 }
+    ] },
     { k: "reward", scene: "scenes/bg_reward", line: "I can say my menu!", trophy: "medal" }
   ]
 };

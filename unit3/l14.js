@@ -77,6 +77,12 @@ window.DECK = {
         { img: "soup", word: "soup", show: "____" },
         { img: "egg", before: "I've got an egg for", after: ".", answer: "breakfast" }
       ] },
+        { k: "check", items: [
+      { img: "cheese_sandwich", q: "A cheese sandwich is for …", opts: ["breakfast", "dinner"], ok: 0 },
+      { img: "cake", q: "Which starts with C?", opts: ["cake", "banana"], ok: 0 },
+      { img: "soup", q: "I've got soup for …", opts: ["lunch", "breakfast"], ok: 0 },
+      { img: "spaghetti", q: "Spaghetti is for …", opts: ["dinner", "breakfast"], ok: 0 }
+    ] },
     { k: "reward", scene: "scenes/bg_reward", line: "Unit 3 is done!", trophy: "crown" }
   ]
 };

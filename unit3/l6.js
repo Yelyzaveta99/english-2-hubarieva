@@ -13,12 +13,7 @@ window.DECK = {
         { img: "chicken", text: "I can name dinner food: chicken, rice, spaghetti, tea and jam." },
         { img: "spaghetti", text: "I can say: What's for dinner? We have got … ." }
       ] },
-    { k: "flash", warm: true, title: "What's this?", prompt: "What's this?",
-      cards: [
-        { img: "chicken", say: "chicken" }, { img: "rice", say: "rice" }, { img: "spaghetti", say: "spaghetti" },
-        { img: "tea", say: "tea" }, { img: "jam", say: "jam" }, { img: "lemon", say: "lemon" },
-        { img: "tomato", say: "a tomato" }, { img: "sausage", say: "a sausage" }, { img: "biscuits", say: "biscuits" }
-      ] },
+
     { k: "role", book: "45, вправа 1", title: "Listen and repeat.",
       audio: { file: "u3_p45_L6_ex1.mp3", label: "Unit 3 · Lesson 6 · Exercise 1" },
       lines: [
@@ -93,6 +88,12 @@ window.DECK = {
         { img: "spaghetti", word: "spaghetti" }, { img: "jam", word: "jam" },
         { img: "tea", word: "tea" }, { img: "biscuits", word: "biscuits" }
       ] },
+    { k: "flash", extra: true, title: "Recall the words. Tap a card.", prompt: "What's this?",
+      cards: [
+        { img: "chicken", say: "chicken" }, { img: "rice", say: "rice" }, { img: "spaghetti", say: "spaghetti" },
+        { img: "tea", say: "tea" }, { img: "jam", say: "jam" }, { img: "lemon", say: "lemon" },
+        { img: "tomato", say: "a tomato" }, { img: "sausage", say: "a sausage" }, { img: "biscuits", say: "biscuits" }
+      ] },,
     { k: "type", extra: true, title: "Type the word.",
       items: [
         { img: "chicken", word: "chicken", show: "c_____n" },
@@ -102,6 +103,12 @@ window.DECK = {
         { img: "tea", word: "tea", show: "___" },
         { img: "chicken", before: "We have got chicken and", after: ".", answer: "rice" }
       ] },
+        { k: "check", items: [
+      { img: "chicken", q: "What is it?", opts: ["chicken", "rice", "jam"], ok: 0 },
+      { q: "We have got chicken and …", opts: ["rice", "cake"], ok: 0 },
+      { q: "I like chicken ___ I don't like rice.", opts: ["but", "and"], ok: 0 },
+      { q: "Do you like chicken?", opts: ["Yes, I do.", "Yes, I have."], ok: 0 }
+    ] },
     { k: "reward", scene: "scenes/bg_reward", line: "I can talk about dinner!", trophy: "trophy" }
   ]
 };

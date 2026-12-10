@@ -16,14 +16,7 @@ window.DECK = {
         { img: "lunchbox_full", text: "I can name lunchbox food: water, biscuits, yoghurt, juice and a sandwich." },
         { img: "yoghurt", text: "I can ask: Do you like …? Have you got …?" }
       ] },
-    { k: "flash", warm: true, title: "What's this?", prompt: "What's this?",
-      cards: [
-        { img: "water", say: "water" }, { img: "biscuits", say: "biscuits" },
-        { img: "yoghurt", say: "yoghurt" }, { img: "juice", say: "juice" },
-        { img: "nuts", say: "nuts" }, { img: "chocolate", say: "chocolate" },
-        { img: "cheese_sandwich", say: "a sandwich" }, { img: "pear", say: "a pear" },
-        { img: "carrot", say: "a carrot" }
-      ] },
+
     { k: "role", book: "42, вправа 1", title: "Listen and repeat.",
       audio: { file: "u3_p42_L4_ex1.mp3", label: "Unit 3 · Lesson 4 · Exercise 1" },
       lines: [
@@ -117,6 +110,14 @@ window.DECK = {
         "You can take my yoghurt.",
         "I don't like nuts."
       ] },
+    { k: "flash", extra: true, title: "Recall the words. Tap a card.", prompt: "What's this?",
+      cards: [
+        { img: "water", say: "water" }, { img: "biscuits", say: "biscuits" },
+        { img: "yoghurt", say: "yoghurt" }, { img: "juice", say: "juice" },
+        { img: "nuts", say: "nuts" }, { img: "chocolate", say: "chocolate" },
+        { img: "cheese_sandwich", say: "a sandwich" }, { img: "pear", say: "a pear" },
+        { img: "carrot", say: "a carrot" }
+      ] },,
     { k: "type", extra: true, title: "Type the word.",
       items: [
         { img: "water", word: "water", show: "w___r" },
@@ -126,6 +127,12 @@ window.DECK = {
         { img: "biscuits", word: "biscuits", show: "b______s" },
         { img: "pear", before: "I have got a", after: "in my lunchbox.", answer: "pear" }
       ] },
+        { k: "check", items: [
+      { img: "biscuits", q: "What is it?", opts: ["biscuits", "nuts", "juice"], ok: 0 },
+      { q: "Do you like nuts?", opts: ["Yes, I do.", "Yes, I have."], ok: 0 },
+      { q: "Have you got water?", opts: ["Yes, I have.", "Yes, I do."], ok: 0 },
+      { img: "water", q: "I have got water and …", opts: ["biscuits", "bread"], ok: 0 }
+    ] },
     { k: "reward", scene: "scenes/bg_reward", line: "I can talk about my lunchbox!", trophy: "rosette" }
   ]
 };

@@ -16,14 +16,7 @@ window.DECK = {
         { img: "carrot", text: "I can name vegetables: carrot, peas, cabbage, tomato and cucumber." },
         { img: "peas", text: "I can say: I like … . I don't like … ." }
       ] },
-    { k: "flash", warm: true, title: "What's this?", prompt: "What's this?",
-      cards: [
-        { img: "carrot", say: "a carrot" }, { img: "cucumber", say: "a cucumber" },
-        { img: "cabbage", say: "a cabbage" }, { img: "onion", say: "an onion" },
-        { img: "tomato", say: "a tomato" }, { img: "peas", say: "peas" },
-        { img: "potato", say: "a potato" }, { img: "apple", say: "an apple" },
-        { img: "pear", say: "a pear" }, { img: "banana", say: "a banana" }
-      ] },
+
     { k: "role", book: "41, вправа 1", title: "Listen, repeat and act out.",
       audio: { file: "u3_p41_L3_ex1.mp3", label: "Unit 3 · Lesson 3 · Exercise 1" },
       lines: [
@@ -125,6 +118,14 @@ window.DECK = {
         { img: "cabbage", word: "cabbage" }, { img: "onion", word: "onion" },
         { img: "tomato", word: "tomato" }, { img: "peas", word: "peas" }
       ] },
+    { k: "flash", extra: true, title: "Recall the words. Tap a card.", prompt: "What's this?",
+      cards: [
+        { img: "carrot", say: "a carrot" }, { img: "cucumber", say: "a cucumber" },
+        { img: "cabbage", say: "a cabbage" }, { img: "onion", say: "an onion" },
+        { img: "tomato", say: "a tomato" }, { img: "peas", say: "peas" },
+        { img: "potato", say: "a potato" }, { img: "apple", say: "an apple" },
+        { img: "pear", say: "a pear" }, { img: "banana", say: "a banana" }
+      ] },,
     { k: "type", extra: true, title: "Type the word.",
       items: [
         { img: "carrot", word: "carrot", show: "c____t" },
@@ -134,6 +135,12 @@ window.DECK = {
         { img: "onion", word: "onion", show: "o___n" },
         { img: "potato", word: "potato", show: "p____o" }
       ] },
+        { k: "check", items: [
+      { img: "carrot", q: "I ___ carrots.", opts: ["like", "don't like"], ok: 0 },
+      { img: "peas", q: "I ___ peas.", opts: ["don't like", "like"], ok: 0 },
+      { img: "cabbage", q: "What is it?", opts: ["cabbage", "carrot", "onion"], ok: 0 },
+      { q: "I like sausages, I ___ cabbage.", opts: ["don't like", "like"], ok: 0 }
+    ] },
     { k: "reward", scene: "scenes/bg_reward", line: "I can say what I like!", trophy: "medal" }
   ]
 };
