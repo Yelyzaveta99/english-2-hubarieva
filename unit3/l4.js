@@ -7,7 +7,7 @@ window.DECK = {
   poster: "I can talk about my lunchbox!",
   strip: ["water", "yoghurt", "biscuits", "cheese_sandwich", "pear"],
   chips: [["water", "water"], ["yoghurt", "yoghurt"], ["biscuits", "biscuits"]],
-  next: "index.html",
+  next: "l5.html",
   slides: [
     { k: "cover", scene: "scenes/bg_pattern" },
     { k: "flash", warm: true, title: "What's this?", prompt: "What's this?",
